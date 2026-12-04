@@ -76,6 +76,7 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#templates" class="hover:text-brand-600 transition-colors" data-i18n="navTemplates">Templates</a>
         <a href="#how-it-works" class="hover:text-brand-600 transition-colors" data-i18n="navProcess">How It Works</a>
+        <a href="#order" class="hover:text-brand-600 transition-colors" data-i18n="navClientForm">Client Form</a>
         <a href="#faq" class="hover:text-brand-600 transition-colors" data-i18n="navFaq">FAQ</a>
       </nav>
 
@@ -103,6 +104,7 @@
     <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
       <a href="#templates" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navTemplates">Templates</a>
       <a href="#how-it-works" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navProcess">How It Works</a>
+      <a href="#order" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navClientForm">Client Form</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navFaq">FAQ</a>
       <a href="#order" class="mobile-nav-link mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold" data-i18n="navOrder">Order Now</a>
     </div>
@@ -233,7 +235,18 @@
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Form Controls -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+            <!-- Mode Switcher Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist">
+                <button type="button" id="tabFullForm" role="tab" aria-selected="true" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm" data-i18n="tabFullForm">Full CV Info Form (9 Steps)</button>
+                <button type="button" id="tabQuickOrder" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="tabQuickOrder">Quick Order</button>
+              </div>
+              <button type="button" id="clearFormBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btnClearForm">Clear</span>
+              </button>
+            </div>
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label for="orderService" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelService">Service Package</label>
@@ -284,10 +297,194 @@
               <label for="orderNotes" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelNotes">Additional Notes (Optional)</label>
               <textarea id="orderNotes" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Deadline, color preference, or questions..."></textarea>
             </div>
+
+            <!-- Full 9-Section Client CV Info Form -->
+            <div id="fullCvFormFields" class="space-y-6 pt-4 border-t border-slate-200">
+              <!-- 1. Personal Information -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3.5">
+                <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">1</span>
+                  <span data-i18n="sec1Title">Personal Information (ព័ត៌មានផ្ទាល់ខ្លួន)</span>
+                </h3>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="cvNameKh" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblNameKh">Khmer Name (ឈ្មោះភាសាខ្មែរ)</label>
+                    <input id="cvNameKh" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. សុខ ដារ៉ា" />
+                  </div>
+                  <div>
+                    <label for="cvNameEn" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblNameEn">English Name (ឈ្មោះភាសាអង់គ្លេស)</label>
+                    <input id="cvNameEn" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. SOK DARA" />
+                  </div>
+                  <div>
+                    <label for="cvPhone" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblPhone">Phone Number (លេខទូរសព្ទ)</label>
+                    <input id="cvPhone" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="0xx xxx xxx" />
+                  </div>
+                  <div>
+                    <label for="cvEmail" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblEmail">Email</label>
+                    <input id="cvEmail" type="email" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="name@gmail.com" />
+                  </div>
+                  <div>
+                    <label for="cvDob" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblDob">Date of Birth (ថ្ងៃខែឆ្នាំកំណើត)</label>
+                    <input id="cvDob" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="DD/MM/YYYY" />
+                  </div>
+                  <div>
+                    <label for="cvMarital" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblMarital">Marital Status (មានគ្រួសារ ឬ មិនទាន់មាន)</label>
+                    <select id="cvMarital" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                      <option value="">-- Select / ជ្រើសរើស --</option>
+                      <option value="Single / មិនទាន់មានគ្រួសារ">Single / មិនទាន់មានគ្រួសារ</option>
+                      <option value="Married / មានគ្រួសារ">Married / មានគ្រួសារ</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="cvPob" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblPob">Place of Birth — Village, Commune, District, Province (ទីកន្លែងកំណើត)</label>
+                  <input id="cvPob" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ភូមិ... ឃុំ... ស្រុក... ខេត្ត..." />
+                </div>
+                <div>
+                  <label for="cvAddress" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblAddress">Current Address — Village, Sangkat, Khan, City/Province (ទីកន្លែងបច្ចុប្បន្ន)</label>
+                  <input id="cvAddress" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ភូមិ... ឃុំ/សង្កាត់... ស្រុក/ខណ្ឌ... ខេត្ត/ក្រុង..." />
+                </div>
+              </div>
+
+              <!-- 2. Apply for Work -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-2.5">
+                <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">2</span>
+                  <span data-i18n="sec2Title">Apply for Work (ដាក់ពាក្យការងារអ្វី)</span>
+                </h3>
+                <div>
+                  <label for="cvApplyPos" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblApplyPos">Job Position — type "No" if not decided yet (ឈ្មោះតួនាទីការងារ / មិនទាន់មាន ដាក់ថា No)</label>
+                  <input id="cvApplyPos" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. Accountant, Sales, or No" />
+                </div>
+                <p class="text-xs font-medium text-rose-600" data-i18n="sec2Note">សម្គាល់៖ កន្លែងណាឆ្ងល់អាចសួរតាម Telegram បាន។</p>
+              </div>
+
+              <!-- 3. Work Experience -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">3</span>
+                    <span data-i18n="sec3Title">Work Experience (បទពិសោធន៍ការងារ)</span>
+                  </h3>
+                  <span class="text-[11px] font-semibold text-slate-500" data-i18n="optBlankNote">Optional — leave blank if none (បើអត់ មិនបាច់ដាក់)</span>
+                </div>
+
+                <!-- Company 1 -->
+                <div class="bg-white rounded-lg border border-slate-200 p-3.5 space-y-2.5">
+                  <div class="text-xs font-bold text-slate-700" data-i18n="lblComp1">Company 1 (ក្រុមហ៊ុនទី១)</div>
+                  <div class="grid sm:grid-cols-2 gap-2.5">
+                    <input id="cvExp1Comp" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី១" />
+                    <input id="cvExp1Pos" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
+                    <input id="cvExp1Start" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
+                    <input id="cvExp1End" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="End Date / ថ្ងៃខែឆ្នាំឈប់ ឬ បច្ចុប្បន្ន" />
+                  </div>
+                  <textarea id="cvExp1Duty" rows="2" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Responsibilities / ទំនួលខុសត្រូវលើការងារ..."></textarea>
+                </div>
+
+                <!-- Company 2 -->
+                <div class="bg-white rounded-lg border border-slate-200 p-3.5 space-y-2.5">
+                  <div class="text-xs font-bold text-slate-700" data-i18n="lblComp2">Company 2 (ក្រុមហ៊ុនទី២ — Optional)</div>
+                  <div class="grid sm:grid-cols-2 gap-2.5">
+                    <input id="cvExp2Comp" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី២" />
+                    <input id="cvExp2Pos" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
+                    <input id="cvExp2Start" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
+                    <input id="cvExp2End" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="End Date / ថ្ងៃខែឆ្នាំឈប់" />
+                  </div>
+                  <textarea id="cvExp2Duty" rows="2" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Responsibilities / ទំនួលខុសត្រូវលើការងារ..."></textarea>
+                </div>
+              </div>
+
+              <!-- 4. Education -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">4</span>
+                  <span data-i18n="sec4Title">Education (ការអប់រំ នៅសាលា)</span>
+                </h3>
+                <div class="grid sm:grid-cols-12 gap-2.5">
+                  <input id="cvEduSecYears" type="text" class="cv-field sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary Years (2015-2018)" />
+                  <input id="cvEduSecSchool" type="text" class="cv-field sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary School Name / ឈ្មោះអនុវិទ្យាល័យ" />
+                </div>
+                <div class="grid sm:grid-cols-12 gap-2.5">
+                  <input id="cvEduHighYears" type="text" class="cv-field sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Years (2018-2021)" />
+                  <input id="cvEduHighSchool" type="text" class="cv-field sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Name / ឈ្មោះវិទ្យាល័យ" />
+                </div>
+                <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+                  <input id="cvEduUniYears" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Years / ឆ្នាំសាកលវិទ្យាល័យ" />
+                  <input id="cvEduUniName" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Name / ឈ្មោះសាកលវិទ្យាល័យ" />
+                  <input id="cvEduUniMajor" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Major / រៀនជំនាញអ្វី" />
+                  <input id="cvEduUniYearLevel" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Year Level or Graduated / ឆ្នាំទីប៉ុន្មាន" />
+                </div>
+              </div>
+
+              <!-- 5. Reference -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">5</span>
+                  <span data-i18n="sec5Title">Reference (អ្នកទទួលខុសត្រូវលើ)</span>
+                </h3>
+                <p class="text-xs text-slate-600" data-i18n="sec5Note">Can be a teacher, manager, or trusted family member — 1 or 2 people (អាចជាគ្រូបង្រៀន បងប្អូន ម៉ាក់ប៉ា ឬអ្នកជឿទុកចិត្ត — ១ ឬ ២ នាក់)។</p>
+                <div class="grid sm:grid-cols-3 gap-2.5">
+                  <input id="cvRef1Name" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 1 Name / ឈ្មោះទី១" />
+                  <input id="cvRef1Job" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
+                  <input id="cvRef1Phone" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
+                </div>
+                <div class="grid sm:grid-cols-3 gap-2.5">
+                  <input id="cvRef2Name" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 2 Name (Optional)" />
+                  <input id="cvRef2Job" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
+                  <input id="cvRef2Phone" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
+                </div>
+              </div>
+
+              <!-- 6. Computer Skills & 7. Languages -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                  <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">6</span>
+                    <span data-i18n="sec6Title">Computer Skills (ជំនាញកុំព្យូទ័រ)</span>
+                  </h3>
+                  <textarea id="cvComputer" rows="3" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Microsoft Word, PowerPoint, Excel, Internet & Email..."></textarea>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                  <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">7</span>
+                    <span data-i18n="sec7Title">Languages (ភាសា — និយាយ ស្តាប់ សរសេរ)</span>
+                  </h3>
+                  <input id="cvLangKh" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Khmer / ភាសាខ្មែរ (e.g. Native / មេរៀនដើម)" />
+                  <input id="cvLangEn" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="English / ភាសាអង់គ្លេស (e.g. Medium / Good)" />
+                  <input id="cvLangOther" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Other Languages / ភាសាផ្សេងៗ (Optional)" />
+                </div>
+              </div>
+
+              <!-- 8. Volunteer Work & 9. Hobbies -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                  <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">8</span>
+                    <span data-i18n="sec8Title">Volunteer Work (ការងារស្ម័គ្រចិត្ត)</span>
+                  </h3>
+                  <textarea id="cvVolunteer" rows="2" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Scouts, UYFC, Red Cross... (បើអត់ មិនបាច់ដាក់)"></textarea>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                  <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">9</span>
+                    <span data-i18n="sec9Title">Hobbies (ចំណង់ចំណូលចិត្ត)</span>
+                  </h3>
+                  <textarea id="cvHobbies" rows="2" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. លេងបាល់, លេងអុក, អានសៀវភៅ..."></textarea>
+                </div>
+              </div>
+
+              <!-- Photo & Accuracy Reminder -->
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs leading-relaxed text-amber-950 space-y-1.5">
+                <div class="font-bold text-rose-700" data-i18n="reminderTitle">សូមពិនិត្យព័ត៌មានឱ្យបានត្រឹមត្រូវ និងគ្រប់ចំណុច ដើម្បីកុំឱ្យយឺតយ៉ាវ</div>
+                <p data-i18n="reminderPhoto">• សូមភ្ជាប់មកជាមួយរូបភាព (ដូចកាតសិស្សពាក់អាវស ឬអាវអ្នកធ្វើការងារ អាវធំ — បើមិនមាន អាចផ្ញើរូបថតធម្មតាសិនបាន ដូចជាសែលហ្វីជាដើម) ពេលផ្ញើតាម Telegram។</p>
+              </div>
+            </div>
           </div>
 
           <!-- Right: Live Telegram Message Preview -->
-          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 shadow-lg space-y-4">
+          <div class="lg:col-span-5 lg:sticky lg:top-20 bg-slate-900 text-white rounded-2xl p-6 shadow-lg space-y-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -299,7 +496,7 @@
               </button>
             </div>
 
-            <pre id="messagePreview" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-100 bg-slate-800/80 border border-slate-700 rounded-xl p-4 min-h-[180px]"></pre>
+            <pre id="messagePreview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-slate-100 bg-slate-800/80 border border-slate-700 rounded-xl p-4 min-h-[200px] max-h-[420px] overflow-y-auto"></pre>
 
             <div class="space-y-2.5 pt-1">
               <a id="telegramBtn1" href="https://t.me/+855973775430" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors shadow-sm">
@@ -413,7 +610,37 @@
         navServices: 'Services',
         navTemplates: 'Templates',
         navProcess: 'How It Works',
+        navClientForm: 'Client Form',
         navFaq: 'FAQ',
+        tabFullForm: 'Full CV Form (9 Steps)',
+        tabQuickOrder: 'Quick Order',
+        btnClearForm: 'Clear',
+        sec1Title: '1. Personal Information',
+        lblNameKh: 'Khmer Name',
+        lblNameEn: 'English Name',
+        lblPhone: 'Phone Number',
+        lblEmail: 'Email',
+        lblDob: 'Date of Birth',
+        lblMarital: 'Marital Status',
+        lblPob: 'Place of Birth (Village, Commune, District, Province)',
+        lblAddress: 'Current Address (Village, Sangkat, Khan, City/Province)',
+        sec2Title: '2. Apply for Work',
+        lblApplyPos: 'Job Position (type "No" if not decided yet)',
+        sec2Note: 'Note: Feel free to ask us on Telegram if anything is unclear.',
+        sec3Title: '3. Work Experience',
+        optBlankNote: 'Optional — leave blank if none',
+        lblComp1: 'Company 1',
+        lblComp2: 'Company 2 (Optional)',
+        sec4Title: '4. Education',
+        sec5Title: '5. Reference',
+        sec5Note: 'Can be a teacher, manager, or trusted family member (1 or 2 people).',
+        sec6Title: '6. Computer Skills',
+        sec7Title: '7. Languages (Speak, Listen, Write)',
+        sec8Title: '8. Volunteer Work (Optional)',
+        sec9Title: '9. Hobbies & Interests',
+        reminderTitle: 'Please check that all details are accurate to avoid delays.',
+        reminderPhoto: '• Please attach your photo in Telegram (student/formal/suit photo — or a clear casual selfie if you do not have a formal photo yet).',
+        toastCleared: 'Form cleared.',
         navOrder: 'Order Now',
         heroBadge: 'Trusted by 4.8K+ Followers on Facebook',
         heroTitle: 'Stand Out & Get Hired Faster with a Professional CV',
@@ -471,7 +698,37 @@
         navServices: 'សេវាកម្ម',
         navTemplates: 'គំរូ CV',
         navProcess: 'របៀបកុម្ម៉ង់',
+        navClientForm: 'ទម្រង់បំពេញ CV',
         navFaq: 'សំណួរញឹកញាប់',
+        tabFullForm: 'ទម្រង់បំពេញ CV (៩ ចំណុច)',
+        tabQuickOrder: 'កុម្ម៉ង់រហ័ស',
+        btnClearForm: 'លុបចេញ',
+        sec1Title: '១. ព័ត៌មានផ្ទាល់ខ្លួន',
+        lblNameKh: 'ឈ្មោះភាសាខ្មែរ',
+        lblNameEn: 'ឈ្មោះភាសាអង់គ្លេស',
+        lblPhone: 'លេខទូរសព្ទ',
+        lblEmail: 'Email',
+        lblDob: 'ថ្ងៃខែឆ្នាំកំណើត',
+        lblMarital: 'មានគ្រួសារ ឬ មិនទាន់មាន',
+        lblPob: 'ទីកន្លែងកំណើត (ភូមិ ឃុំ ស្រុក ខេត្ត)',
+        lblAddress: 'ទីកន្លែងបច្ចុប្បន្ន (ភូមិ ឃុំ/សង្កាត់ ស្រុក/ខណ្ឌ ខេត្ត/ក្រុង)',
+        sec2Title: '២. ដាក់ពាក្យការងារអ្វី (Apply for work)',
+        lblApplyPos: 'ឈ្មោះតួនាទីការងារ (មិនទាន់មាន ដាក់ថា No)',
+        sec2Note: 'សម្គាល់៖ កន្លែងណាឆ្ងល់អាចសួរតាម Telegram បាន។',
+        sec3Title: '៣. បទពិសោធន៍ការងារ',
+        optBlankNote: 'បើសិនជាអត់ មិនបាច់ដាក់បាន',
+        lblComp1: 'ក្រុមហ៊ុនទី១',
+        lblComp2: 'ក្រុមហ៊ុនទី២ (មិនបាច់ក៏បាន)',
+        sec4Title: '៤. ការអប់រំ នៅសាលា',
+        sec5Title: '៥. អ្នកទទួលខុសត្រូវលើ (Reference)',
+        sec5Note: 'អាចជាគ្រូបង្រៀន បងប្អូន ម៉ាក់ប៉ា ឬអ្នកដែលអាចជឿទុកចិត្តបាន (ដាក់ ១ ឬ ២ នាក់)។',
+        sec6Title: '៦. ជំនាញកុំព្យូទ័រ',
+        sec7Title: '៧. ភាសា (និយាយ ស្តាប់ សរសេរ)',
+        sec8Title: '៨. ការងារស្ម័គ្រចិត្ត (បើអត់ មិនបាច់ដាក់)',
+        sec9Title: '៩. ចំណង់ចំណូលចិត្ត',
+        reminderTitle: 'សូមពិនិត្យព័ត៌មានឱ្យបានត្រឹមត្រូវ និងគ្រប់ចំណុច ដើម្បីកុំឱ្យយឺតយ៉ាវ',
+        reminderPhoto: '• សូមភ្ជាប់មកជាមួយរូបភាព (ដូចកាតសិស្សពាក់អាវស ឬអាវអ្នកធ្វើការងារ អាវធំ — បើមិនមាន អាចដាក់រូបថតធម្មតាសិនបាន ដូចជាសែលហ្វីជាដើម) ពេលផ្ញើតាម Telegram។',
+        toastCleared: 'បានលុបព័ត៌មានក្នុងទម្រង់រួចរាល់។',
         navOrder: 'កុម្ម៉ង់ឥឡូវ',
         heroBadge: 'ទទួលបានការគាំទ្រពីអ្នកតាមដាន 4.8K+ លើ Facebook',
         heroTitle: 'បង្កើនឱកាសជាប់សម្ភាសន៍ ជាមួយ CV ដ៏ស្រស់ស្អាត និងមានជំនាញវិជ្ជាជីវៈ',
@@ -1349,6 +1606,7 @@
       activeCategory: 'all',
       openFaqIndex: 0,
       modalTemplateCode: null,
+      formMode: 'full',
       order: {
         service: 'cv-cover',
         docLang: 'bilingual',
@@ -1590,6 +1848,11 @@
       tplSelect.value = state.order.templateCode;
     }
 
+    function getVal(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
     function buildTelegramMessage() {
       const serviceObj = servicesData.find(s => s.id === state.order.service) || servicesData[0];
       const serviceLabel = `${serviceObj[state.lang].title} (${serviceObj.price})`;
@@ -1598,31 +1861,97 @@
         km: { english: 'ភាសាអង់គ្លេស', khmer: 'ភាសាខ្មែរ', bilingual: 'ពីរភាសា (ខ្មែរ + អង់គ្លេស)' }
       };
       const formatsText = state.order.formats.length > 0 ? state.order.formats.join(', ') : 'PDF';
+      const isKm = state.lang === 'km';
 
-      if (state.lang === 'km') {
-        const lines = [
-          'សួស្តី CV Service! ខ្ញុំចង់សួរតម្លៃ និងកុម្ម៉ង់ធ្វើ CV៖',
-          `• សេវាកម្ម៖ ${serviceLabel}`,
-          `• ភាសា៖ ${docLangMap.km[state.order.docLang]}`,
-          `• លេខកូដគំរូ៖ ${state.order.templateCode}`,
-          `• ឯកសារ៖ ${formatsText}`
-        ];
-        if (state.order.role.trim()) lines.push(`• មុខតំណែង៖ ${state.order.role.trim()}`);
-        if (state.order.name.trim()) lines.push(`• ឈ្មោះ៖ ${state.order.name.trim()}`);
-        if (state.order.notes.trim()) lines.push(`• បន្ថែម៖ ${state.order.notes.trim()}`);
-        return lines.join('\n');
+      const lines = isKm
+        ? [
+            'សួស្តី សេវាកម្ម ធ្វើ CV! ខ្ញុំចង់កុម្ម៉ង់ធ្វើ CV៖',
+            `• សេវាកម្ម៖ ${serviceLabel}`,
+            `• ភាសា៖ ${docLangMap.km[state.order.docLang]}`,
+            `• លេខកូដគំរូ៖ ${state.order.templateCode}`,
+            `• ឯកសារ៖ ${formatsText}`
+          ]
+        : [
+            'Hello CV Service! I would like to order:',
+            `• Service: ${serviceLabel}`,
+            `• Language: ${docLangMap.en[state.order.docLang]}`,
+            `• Template: ${state.order.templateCode}`,
+            `• File Formats: ${formatsText}`
+          ];
+
+      if (state.order.role.trim()) lines.push(isKm ? `• មុខតំណែង៖ ${state.order.role.trim()}` : `• Target Position: ${state.order.role.trim()}`);
+      if (state.order.name.trim()) lines.push(isKm ? `• ឈ្មោះ៖ ${state.order.name.trim()}` : `• Name: ${state.order.name.trim()}`);
+      if (state.order.notes.trim()) lines.push(isKm ? `• បន្ថែម៖ ${state.order.notes.trim()}` : `• Notes: ${state.order.notes.trim()}`);
+
+      if (state.formMode === 'full') {
+        const s1 = [];
+        if (getVal('cvNameKh')) s1.push(`- ឈ្មោះខ្មែរ៖ ${getVal('cvNameKh')}`);
+        if (getVal('cvNameEn')) s1.push(`- ឈ្មោះអង់គ្លេស៖ ${getVal('cvNameEn')}`);
+        if (getVal('cvPhone')) s1.push(`- លេខទូរសព្ទ៖ ${getVal('cvPhone')}`);
+        if (getVal('cvEmail')) s1.push(`- Email: ${getVal('cvEmail')}`);
+        if (getVal('cvDob')) s1.push(`- ថ្ងៃខែឆ្នាំកំណើត៖ ${getVal('cvDob')}`);
+        if (getVal('cvPob')) s1.push(`- ទីកន្លែងកំណើត៖ ${getVal('cvPob')}`);
+        if (getVal('cvAddress')) s1.push(`- ទីកន្លែងបច្ចុប្បន្ន៖ ${getVal('cvAddress')}`);
+        if (getVal('cvMarital')) s1.push(`- ស្ថានភាពគ្រួសារ៖ ${getVal('cvMarital')}`);
+        if (s1.length) {
+          lines.push('', isKm ? '1. ព័ត៌មានផ្ទាល់ខ្លួន' : '1. Personal Information', ...s1);
+        }
+
+        if (getVal('cvApplyPos')) {
+          lines.push('', isKm ? `2. ដាក់ពាក្យការងារ៖ ${getVal('cvApplyPos')}` : `2. Apply for Work: ${getVal('cvApplyPos')}`);
+        }
+
+        const s3 = [];
+        if (getVal('cvExp1Comp') || getVal('cvExp1Pos')) {
+          s3.push(`- ${getVal('cvExp1Comp')} | ${getVal('cvExp1Pos')} (${getVal('cvExp1Start')} - ${getVal('cvExp1End')})`);
+          if (getVal('cvExp1Duty')) s3.push(`  ទំនួលខុសត្រូវ៖ ${getVal('cvExp1Duty')}`);
+        }
+        if (getVal('cvExp2Comp') || getVal('cvExp2Pos')) {
+          s3.push(`- ${getVal('cvExp2Comp')} | ${getVal('cvExp2Pos')} (${getVal('cvExp2Start')} - ${getVal('cvExp2End')})`);
+          if (getVal('cvExp2Duty')) s3.push(`  ទំនួលខុសត្រូវ៖ ${getVal('cvExp2Duty')}`);
+        }
+        if (s3.length) {
+          lines.push('', isKm ? '3. បទពិសោធន៍ការងារ' : '3. Work Experience', ...s3);
+        }
+
+        const s4 = [];
+        if (getVal('cvEduSecYears') || getVal('cvEduSecSchool')) s4.push(`- អនុវិទ្យាល័យ៖ ${getVal('cvEduSecYears')} | ${getVal('cvEduSecSchool')}`);
+        if (getVal('cvEduHighYears') || getVal('cvEduHighSchool')) s4.push(`- វិទ្យាល័យ៖ ${getVal('cvEduHighYears')} | ${getVal('cvEduHighSchool')}`);
+        if (getVal('cvEduUniYears') || getVal('cvEduUniName') || getVal('cvEduUniMajor')) {
+          s4.push(`- សាកលវិទ្យាល័យ៖ ${getVal('cvEduUniYears')} | ${getVal('cvEduUniName')} | ជំនាញ៖ ${getVal('cvEduUniMajor')} (${getVal('cvEduUniYearLevel')})`);
+        }
+        if (s4.length) {
+          lines.push('', isKm ? '4. ការអប់រំ' : '4. Education', ...s4);
+        }
+
+        const s5 = [];
+        if (getVal('cvRef1Name')) s5.push(`- ${getVal('cvRef1Name')} | ${getVal('cvRef1Job')} | ${getVal('cvRef1Phone')}`);
+        if (getVal('cvRef2Name')) s5.push(`- ${getVal('cvRef2Name')} | ${getVal('cvRef2Job')} | ${getVal('cvRef2Phone')}`);
+        if (s5.length) {
+          lines.push('', isKm ? '5. អ្នកទទួលខុសត្រូវ (Reference)' : '5. Reference', ...s5);
+        }
+
+        if (getVal('cvComputer')) {
+          lines.push('', isKm ? `6. ជំនាញកុំព្យូទ័រ៖ ${getVal('cvComputer')}` : `6. Computer Skills: ${getVal('cvComputer')}`);
+        }
+
+        const s7 = [];
+        if (getVal('cvLangKh')) s7.push(`- ខ្មែរ៖ ${getVal('cvLangKh')}`);
+        if (getVal('cvLangEn')) s7.push(`- អង់គ្លេស៖ ${getVal('cvLangEn')}`);
+        if (getVal('cvLangOther')) s7.push(`- ផ្សេងៗ៖ ${getVal('cvLangOther')}`);
+        if (s7.length) {
+          lines.push('', isKm ? '7. ភាសា' : '7. Languages', ...s7);
+        }
+
+        if (getVal('cvVolunteer')) {
+          lines.push('', isKm ? `8. ការងារស្ម័គ្រចិត្ត៖ ${getVal('cvVolunteer')}` : `8. Volunteer Work: ${getVal('cvVolunteer')}`);
+        }
+
+        if (getVal('cvHobbies')) {
+          lines.push('', isKm ? `9. ចំណង់ចំណូលចិត្ត៖ ${getVal('cvHobbies')}` : `9. Hobbies: ${getVal('cvHobbies')}`);
+        }
       }
 
-      const lines = [
-        'Hello CV Service! I would like to inquire and order:',
-        `• Service: ${serviceLabel}`,
-        `• Language: ${docLangMap.en[state.order.docLang]}`,
-        `• Template: ${state.order.templateCode}`,
-        `• File Formats: ${formatsText}`
-      ];
-      if (state.order.role.trim()) lines.push(`• Target Position: ${state.order.role.trim()}`);
-      if (state.order.name.trim()) lines.push(`• Name: ${state.order.name.trim()}`);
-      if (state.order.notes.trim()) lines.push(`• Notes: ${state.order.notes.trim()}`);
       return lines.join('\n');
     }
 
@@ -1756,8 +2085,62 @@
       }
     });
 
+    function updateFormTabs() {
+      const fullFields = document.getElementById('fullCvFormFields');
+      const tabFull = document.getElementById('tabFullForm');
+      const tabQuick = document.getElementById('tabQuickOrder');
+      if (state.formMode === 'full') {
+        fullFields.classList.remove('hidden');
+        tabFull.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm';
+        tabFull.setAttribute('aria-selected', 'true');
+        tabQuick.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        tabQuick.setAttribute('aria-selected', 'false');
+      } else {
+        fullFields.classList.add('hidden');
+        tabQuick.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm';
+        tabQuick.setAttribute('aria-selected', 'true');
+        tabFull.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        tabFull.setAttribute('aria-selected', 'false');
+      }
+      updateOrderPreview();
+    }
+
+    document.getElementById('tabFullForm').addEventListener('click', () => {
+      state.formMode = 'full';
+      updateFormTabs();
+    });
+    document.getElementById('tabQuickOrder').addEventListener('click', () => {
+      state.formMode = 'quick';
+      updateFormTabs();
+    });
+    document.querySelectorAll('.cv-field').forEach(el => {
+      el.addEventListener('input', updateOrderPreview);
+      el.addEventListener('change', updateOrderPreview);
+    });
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      document.querySelectorAll('.cv-field').forEach(el => { el.value = ''; });
+      document.getElementById('orderRole').value = '';
+      document.getElementById('orderName').value = '';
+      document.getElementById('orderNotes').value = '';
+      state.order.role = '';
+      state.order.name = '';
+      state.order.notes = '';
+      updateOrderPreview();
+      showToast(i18n[state.lang].toastCleared);
+    });
+    ['telegramBtn1', 'telegramBtn2'].forEach(btnId => {
+      document.getElementById(btnId).addEventListener('click', () => {
+        const text = buildTelegramMessage();
+        if (encodeURIComponent(text).length > 1600) {
+          copyTextFallback(text);
+          showToast(i18n[state.lang].toastCopied);
+        }
+      });
+    });
+
     // Initial Render
     renderAll();
+    updateFormTabs();
   </script>
 </body>
 </html>
