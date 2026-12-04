@@ -111,6 +111,7 @@
   </header>
 
   <main id="top">
+    <div id="homePage">
     <!-- Hero Section -->
     <section class="hero-gradient border-b border-slate-100">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
@@ -222,10 +223,39 @@
       </div>
     </section>
 
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-100">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2" data-i18n="faqEyebrow">Common Questions</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="faqTitle">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+    </div>
+
+    <div id="orderPage" class="hidden">
+
+
     <!-- Interactive Order Builder Section -->
-    <section id="order" class="py-16 sm:py-20 bg-gradient-to-b from-brand-50/70 to-white border-t border-slate-200/70">
+    <section id="order" class="py-10 sm:py-14 min-h-[75vh] bg-gradient-to-b from-brand-50/70 to-white border-t border-slate-200/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-10">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <button type="button" id="backToHomeBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-200 shadow-sm transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span data-i18n="btnBackHome">Back to CV Templates</span>
+          </button>
+          <div id="selectedTemplateBanner" class="inline-flex items-center gap-3 bg-white rounded-xl border border-brand-200 px-3.5 py-2 shadow-sm">
+            <img id="selectedTemplateThumb" src="" alt="Selected CV Template" class="w-10 h-14 rounded object-cover object-top border border-slate-200 shrink-0" />
+            <div class="text-xs leading-snug">
+              <div class="font-bold text-brand-700" id="selectedTemplateCodeText">Code 1</div>
+              <div class="text-slate-600 font-medium" id="selectedTemplateNameText">Royal Blue Arch</div>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-2xl mb-8">
           <div class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2" data-i18n="orderEyebrow">Fast Inquiry Builder</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="orderTitle">Build Your Telegram Order Message</h2>
           <p class="mt-2 text-slate-600 text-sm sm:text-base" data-i18n="orderSubtitle">
@@ -236,70 +266,20 @@
         <div class="grid lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Form Controls -->
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
-            <!-- Mode Switcher Tabs -->
+            <!-- Compact Form Header -->
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
-              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist">
-                <button type="button" id="tabFullForm" role="tab" aria-selected="true" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm" data-i18n="tabFullForm">Full CV Info Form (9 Steps)</button>
-                <button type="button" id="tabQuickOrder" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="tabQuickOrder">Quick Order</button>
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
+                <span data-i18n="labelTemplate">Template Code</span>:
+                <select id="orderTemplate" aria-label="Template Code" class="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs sm:text-sm font-bold text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
               </div>
               <button type="button" id="clearFormBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                 <span data-i18n="btnClearForm">Clear</span>
               </button>
             </div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="orderService" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelService">Service Package</label>
-                <select id="orderService" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"></select>
-              </div>
-              <div>
-                <label for="orderLang" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelDocLang">Document Language</label>
-                <select id="orderLang" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"></select>
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="orderTemplate" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelTemplate">Template Code</label>
-                <select id="orderTemplate" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"></select>
-              </div>
-              <div>
-                <label for="orderRole" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelRole">Target Job Position</label>
-                <input id="orderRole" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="e.g. Accountant, IT Officer" />
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="orderName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelName">Your Name (Optional)</label>
-                <input id="orderName" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Enter your name" />
-              </div>
-              <div>
-                <span class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelFormats">File Formats Needed</span>
-                <div class="flex flex-wrap gap-2 pt-1">
-                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer hover:border-brand-300">
-                    <input type="checkbox" class="format-checkbox accent-brand-600" value="PDF" checked />
-                    PDF
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer hover:border-brand-300">
-                    <input type="checkbox" class="format-checkbox accent-brand-600" value="PPTX" checked />
-                    PPTX
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer hover:border-brand-300">
-                    <input type="checkbox" class="format-checkbox accent-brand-600" value="JPG/PNG" checked />
-                    JPG/PNG
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label for="orderNotes" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="labelNotes">Additional Notes (Optional)</label>
-              <textarea id="orderNotes" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Deadline, color preference, or questions..."></textarea>
-            </div>
 
             <!-- Full 9-Section Client CV Info Form -->
-            <div id="fullCvFormFields" class="space-y-6 pt-4 border-t border-slate-200">
+            <div id="fullCvFormFields" class="space-y-6">
               <!-- 1. Personal Information -->
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3.5">
                 <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
@@ -512,18 +492,7 @@
         </div>
       </div>
     </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-100">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-10">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2" data-i18n="faqEyebrow">Common Questions</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="faqTitle">Frequently Asked Questions</h2>
-        </div>
-
-        <div id="faqList" class="space-y-3"></div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -615,6 +584,7 @@
         tabFullForm: 'Full CV Form (9 Steps)',
         tabQuickOrder: 'Quick Order',
         btnClearForm: 'Clear',
+        btnBackHome: 'Back to CV Templates',
         sec1Title: '1. Personal Information',
         lblNameKh: 'Khmer Name',
         lblNameEn: 'English Name',
@@ -658,7 +628,7 @@
         servicesSubtitle: 'Clear, affordable pricing: $2.50 for a professional CV and $0.50 for a matching Cover Letter. Pick a package below to order on Telegram.',
         templatesEyebrow: 'Template Gallery',
         templatesTitle: 'Choose Your Preferred CV Style',
-        templatesSubtitle: 'Click any layout to inspect it up close, then select its template code to include in your Telegram order.',
+        templatesSubtitle: 'Click any CV template to select its code and jump straight to the online client form.',
         processEyebrow: 'Simple Process',
         processTitle: 'How to Order Your CV in 4 Easy Steps',
         orderEyebrow: 'Fast Inquiry Builder',
@@ -703,6 +673,7 @@
         tabFullForm: 'ទម្រង់បំពេញ CV (៩ ចំណុច)',
         tabQuickOrder: 'កុម្ម៉ង់រហ័ស',
         btnClearForm: 'លុបចេញ',
+        btnBackHome: 'ត្រឡប់ទៅមើលគំរូ CV',
         sec1Title: '១. ព័ត៌មានផ្ទាល់ខ្លួន',
         lblNameKh: 'ឈ្មោះភាសាខ្មែរ',
         lblNameEn: 'ឈ្មោះភាសាអង់គ្លេស',
@@ -746,7 +717,7 @@
         servicesSubtitle: 'តម្លៃសមរម្យ និងច្បាស់លាស់៖ រចនា CV ត្រឹមតែ $2.50 និង Cover Letter ត្រឹមតែ $0.50។ ជ្រើសរើសកញ្ចប់ខាងក្រោមដើម្បីកុម្ម៉ង់តាម Telegram។',
         templatesEyebrow: 'គំរូ CV ស្រស់ស្អាត',
         templatesTitle: 'ជ្រើសរើសទម្រង់ CV ដែលអ្នកពេញចិត្ត',
-        templatesSubtitle: 'ចុចលើគំរូណាមួយដើម្បីមើលលម្អិត រួចជ្រើសរើសលេខកូដគំរូដើម្បីផ្ញើមកកាន់ Telegram របស់យើង។',
+        templatesSubtitle: 'ចុចលើគំរូ CV ណាមួយដើម្បីជ្រើសរើសលេខកូដ រួចចូលទៅបំពេញទម្រង់ព័ត៌មានភ្លាមៗ។',
         processEyebrow: 'ដំណើរការងាយៗ',
         processTitle: 'របៀបកុម្ម៉ង់ធ្វើ CV ត្រឹមតែ ៤ ជំហាន',
         orderEyebrow: 'បង្កើតសារកុម្ម៉ង់រហ័ស',
@@ -1654,9 +1625,6 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
-      document.getElementById('orderRole').placeholder = dict.rolePlaceholder;
-      document.getElementById('orderName').placeholder = dict.namePlaceholder;
-      document.getElementById('orderNotes').placeholder = dict.notesPlaceholder;
 
       const enBtn = document.getElementById('langEnBtn');
       const kmBtn = document.getElementById('langKmBtn');
@@ -1705,42 +1673,25 @@
         const copy = t[state.lang];
         const isChosen = state.order.templateCode === t.code;
         return `
-          <div class="group bg-white rounded-2xl border ${isChosen ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200 hover:border-brand-300'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-            <div class="p-5 bg-slate-100/80 relative flex justify-center">
-              <div class="w-56 sm:w-52 transition-transform duration-200 group-hover:-translate-y-1 cursor-pointer" data-card-img-code="${t.code}">
+          <div data-card-img-code="${t.code}" class="group cursor-pointer bg-white rounded-2xl border ${isChosen ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200 hover:border-brand-300'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <div class="p-4 bg-slate-100/80 relative flex justify-center">
+              <div class="w-56 sm:w-52 transition-transform duration-200 group-hover:-translate-y-1">
                 ${renderMiniCvMockup(t, false)}
               </div>
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-brand-700 border border-brand-200 text-xs font-extrabold shadow-sm">
                 ${t.code}
               </span>
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div>
-                <h3 class="font-bold text-slate-900 text-base">${copy.name}</h3>
-                <p class="text-xs text-slate-500 mt-1">${copy.bestFor}</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" data-preview-code="${t.code}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                  <span>${dict.btnPreview}</span>
-                </button>
-                <button type="button" data-pick-code="${t.code}" class="px-3.5 py-2 rounded-xl ${isChosen ? 'bg-emerald-600 text-white' : 'bg-brand-600 hover:bg-brand-700 text-white'} text-xs font-semibold transition-colors">
-                  ${isChosen ? '✓' : '+'} ${t.code}
-                </button>
-              </div>
+            <div class="p-4">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">${copy.name}</h3>
+              <p class="text-xs text-slate-500 mt-1">${copy.bestFor}</p>
             </div>
           </div>
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-preview-code]').forEach(btn => {
-        btn.addEventListener('click', () => openTemplateModal(btn.getAttribute('data-preview-code')));
-      });
       grid.querySelectorAll('[data-card-img-code]').forEach(el => {
-        el.addEventListener('click', () => openTemplateModal(el.getAttribute('data-card-img-code')));
-      });
-      grid.querySelectorAll('[data-pick-code]').forEach(btn => {
-        btn.addEventListener('click', () => selectTemplateCode(btn.getAttribute('data-pick-code'), true));
+        el.addEventListener('click', () => selectTemplateCode(el.getAttribute('data-card-img-code'), true));
       });
     }
 
@@ -1764,15 +1715,62 @@
       state.modalTemplateCode = null;
     }
 
-    function selectTemplateCode(code, scroll = true) {
+    function updateSelectedTemplateBanner() {
+      const t = templatesData.find(item => item.code === state.order.templateCode);
+      const banner = document.getElementById('selectedTemplateBanner');
+      const thumb = document.getElementById('selectedTemplateThumb');
+      const codeEl = document.getElementById('selectedTemplateCodeText');
+      const nameEl = document.getElementById('selectedTemplateNameText');
+      if (!banner) return;
+      if (t) {
+        banner.classList.remove('hidden');
+        thumb.src = t.image;
+        thumb.alt = `${t.code} - ${t[state.lang].name}`;
+        codeEl.textContent = t.code;
+        nameEl.textContent = t[state.lang].name;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function navigateToPage(page, scrollTargetId = null) {
+      const homePage = document.getElementById('homePage');
+      const orderPage = document.getElementById('orderPage');
+      if (page === 'order') {
+        homePage.classList.add('hidden');
+        orderPage.classList.remove('hidden');
+        updateSelectedTemplateBanner();
+        if (window.location.hash !== '#/order') {
+          try { history.pushState(null, '', '#/order'); } catch (e) { window.location.hash = '#/order'; }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        orderPage.classList.add('hidden');
+        homePage.classList.remove('hidden');
+        if (window.location.hash === '#/order') {
+          try { history.pushState(null, '', '#/'); } catch (e) { window.location.hash = '#/'; }
+        }
+        if (scrollTargetId && scrollTargetId !== 'top') {
+          const target = document.getElementById(scrollTargetId);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectTemplateCode(code, openFormPage = true) {
       state.order.templateCode = code;
-      document.getElementById('orderTemplate').value = code;
+      const tplSel = document.getElementById('orderTemplate');
+      if (tplSel) tplSel.value = code;
       renderTemplates();
+      updateSelectedTemplateBanner();
       updateOrderPreview();
       if (window.lucide) lucide.createIcons();
       showToast(i18n[state.lang].toastSelected);
-      if (scroll) {
-        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      if (openFormPage) {
+        navigateToPage('order');
       }
     }
 
@@ -1822,26 +1820,8 @@
     }
 
     function populateOrderDropdowns() {
-      const serviceSelect = document.getElementById('orderService');
-      serviceSelect.innerHTML = servicesData.map(s => `<option value="${s.id}">${s[state.lang].title} (${s.price})</option>`).join('');
-      serviceSelect.value = state.order.service;
-
-      const langOptions = state.lang === 'km'
-        ? [
-            { value: 'english', label: 'ភាសាអង់គ្លេស (English)' },
-            { value: 'khmer', label: 'ភាសាខ្មែរ (Khmer)' },
-            { value: 'bilingual', label: 'ពីរភាសា (ខ្មែរ + អង់គ្លេស)' }
-          ]
-        : [
-            { value: 'english', label: 'English' },
-            { value: 'khmer', label: 'Khmer (ភាសាខ្មែរ)' },
-            { value: 'bilingual', label: 'Bilingual (Khmer + English)' }
-          ];
-      const langSelect = document.getElementById('orderLang');
-      langSelect.innerHTML = langOptions.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
-      langSelect.value = state.order.docLang;
-
       const tplSelect = document.getElementById('orderTemplate');
+      if (!tplSelect) return;
       const recommendLabel = state.lang === 'km' ? 'ឱ្យក្រុមការងារជួយណែនាំ' : 'Recommend best template for me';
       tplSelect.innerHTML = templatesData.map(t => `<option value="${t.code}">${t.code} — ${t[state.lang].name}</option>`).join('')
         + `<option value="Recommend">${recommendLabel}</option>`;
@@ -1854,102 +1834,82 @@
     }
 
     function buildTelegramMessage() {
-      const serviceObj = servicesData.find(s => s.id === state.order.service) || servicesData[0];
-      const serviceLabel = `${serviceObj[state.lang].title} (${serviceObj.price})`;
-      const docLangMap = {
-        en: { english: 'English', khmer: 'Khmer', bilingual: 'Bilingual (Khmer + English)' },
-        km: { english: 'ភាសាអង់គ្លេស', khmer: 'ភាសាខ្មែរ', bilingual: 'ពីរភាសា (ខ្មែរ + អង់គ្លេស)' }
-      };
-      const formatsText = state.order.formats.length > 0 ? state.order.formats.join(', ') : 'PDF';
       const isKm = state.lang === 'km';
-
       const lines = isKm
         ? [
-            'សួស្តី សេវាកម្ម ធ្វើ CV! ខ្ញុំចង់កុម្ម៉ង់ធ្វើ CV៖',
-            `• សេវាកម្ម៖ ${serviceLabel}`,
-            `• ភាសា៖ ${docLangMap.km[state.order.docLang]}`,
-            `• លេខកូដគំរូ៖ ${state.order.templateCode}`,
-            `• ឯកសារ៖ ${formatsText}`
+            'សួស្តី សេវាកម្ម ធ្វើ CV! ខ្ញុំសូមផ្ញើព័ត៌មានសម្រាប់ធ្វើ CV៖',
+            `• លេខកូដគំរូ៖ ${state.order.templateCode}`
           ]
         : [
-            'Hello CV Service! I would like to order:',
-            `• Service: ${serviceLabel}`,
-            `• Language: ${docLangMap.en[state.order.docLang]}`,
-            `• Template: ${state.order.templateCode}`,
-            `• File Formats: ${formatsText}`
+            'Hello CV Service! Here is my CV information:',
+            `• Template: ${state.order.templateCode}`
           ];
 
-      if (state.order.role.trim()) lines.push(isKm ? `• មុខតំណែង៖ ${state.order.role.trim()}` : `• Target Position: ${state.order.role.trim()}`);
-      if (state.order.name.trim()) lines.push(isKm ? `• ឈ្មោះ៖ ${state.order.name.trim()}` : `• Name: ${state.order.name.trim()}`);
-      if (state.order.notes.trim()) lines.push(isKm ? `• បន្ថែម៖ ${state.order.notes.trim()}` : `• Notes: ${state.order.notes.trim()}`);
+      const s1 = [];
+      if (getVal('cvNameKh')) s1.push(`- ឈ្មោះខ្មែរ៖ ${getVal('cvNameKh')}`);
+      if (getVal('cvNameEn')) s1.push(`- ឈ្មោះអង់គ្លេស៖ ${getVal('cvNameEn')}`);
+      if (getVal('cvPhone')) s1.push(`- លេខទូរសព្ទ៖ ${getVal('cvPhone')}`);
+      if (getVal('cvEmail')) s1.push(`- Email: ${getVal('cvEmail')}`);
+      if (getVal('cvDob')) s1.push(`- ថ្ងៃខែឆ្នាំកំណើត៖ ${getVal('cvDob')}`);
+      if (getVal('cvPob')) s1.push(`- ទីកន្លែងកំណើត៖ ${getVal('cvPob')}`);
+      if (getVal('cvAddress')) s1.push(`- ទីកន្លែងបច្ចុប្បន្ន៖ ${getVal('cvAddress')}`);
+      if (getVal('cvMarital')) s1.push(`- ស្ថានភាពគ្រួសារ៖ ${getVal('cvMarital')}`);
+      if (s1.length) {
+        lines.push('', isKm ? '1. ព័ត៌មានផ្ទាល់ខ្លួន' : '1. Personal Information', ...s1);
+      }
 
-      if (state.formMode === 'full') {
-        const s1 = [];
-        if (getVal('cvNameKh')) s1.push(`- ឈ្មោះខ្មែរ៖ ${getVal('cvNameKh')}`);
-        if (getVal('cvNameEn')) s1.push(`- ឈ្មោះអង់គ្លេស៖ ${getVal('cvNameEn')}`);
-        if (getVal('cvPhone')) s1.push(`- លេខទូរសព្ទ៖ ${getVal('cvPhone')}`);
-        if (getVal('cvEmail')) s1.push(`- Email: ${getVal('cvEmail')}`);
-        if (getVal('cvDob')) s1.push(`- ថ្ងៃខែឆ្នាំកំណើត៖ ${getVal('cvDob')}`);
-        if (getVal('cvPob')) s1.push(`- ទីកន្លែងកំណើត៖ ${getVal('cvPob')}`);
-        if (getVal('cvAddress')) s1.push(`- ទីកន្លែងបច្ចុប្បន្ន៖ ${getVal('cvAddress')}`);
-        if (getVal('cvMarital')) s1.push(`- ស្ថានភាពគ្រួសារ៖ ${getVal('cvMarital')}`);
-        if (s1.length) {
-          lines.push('', isKm ? '1. ព័ត៌មានផ្ទាល់ខ្លួន' : '1. Personal Information', ...s1);
-        }
+      if (getVal('cvApplyPos')) {
+        lines.push('', isKm ? `2. ដាក់ពាក្យការងារ៖ ${getVal('cvApplyPos')}` : `2. Apply for Work: ${getVal('cvApplyPos')}`);
+      }
 
-        if (getVal('cvApplyPos')) {
-          lines.push('', isKm ? `2. ដាក់ពាក្យការងារ៖ ${getVal('cvApplyPos')}` : `2. Apply for Work: ${getVal('cvApplyPos')}`);
-        }
+      const s3 = [];
+      if (getVal('cvExp1Comp') || getVal('cvExp1Pos')) {
+        s3.push(`- ${getVal('cvExp1Comp')} | ${getVal('cvExp1Pos')} (${getVal('cvExp1Start')} - ${getVal('cvExp1End')})`);
+        if (getVal('cvExp1Duty')) s3.push(`  ទំនួលខុសត្រូវ៖ ${getVal('cvExp1Duty')}`);
+      }
+      if (getVal('cvExp2Comp') || getVal('cvExp2Pos')) {
+        s3.push(`- ${getVal('cvExp2Comp')} | ${getVal('cvExp2Pos')} (${getVal('cvExp2Start')} - ${getVal('cvExp2End')})`);
+        if (getVal('cvExp2Duty')) s3.push(`  ទំនួលខុសត្រូវ៖ ${getVal('cvExp2Duty')}`);
+      }
+      if (s3.length) {
+        lines.push('', isKm ? '3. បទពិសោធន៍ការងារ' : '3. Work Experience', ...s3);
+      }
 
-        const s3 = [];
-        if (getVal('cvExp1Comp') || getVal('cvExp1Pos')) {
-          s3.push(`- ${getVal('cvExp1Comp')} | ${getVal('cvExp1Pos')} (${getVal('cvExp1Start')} - ${getVal('cvExp1End')})`);
-          if (getVal('cvExp1Duty')) s3.push(`  ទំនួលខុសត្រូវ៖ ${getVal('cvExp1Duty')}`);
-        }
-        if (getVal('cvExp2Comp') || getVal('cvExp2Pos')) {
-          s3.push(`- ${getVal('cvExp2Comp')} | ${getVal('cvExp2Pos')} (${getVal('cvExp2Start')} - ${getVal('cvExp2End')})`);
-          if (getVal('cvExp2Duty')) s3.push(`  ទំនួលខុសត្រូវ៖ ${getVal('cvExp2Duty')}`);
-        }
-        if (s3.length) {
-          lines.push('', isKm ? '3. បទពិសោធន៍ការងារ' : '3. Work Experience', ...s3);
-        }
+      const s4 = [];
+      if (getVal('cvEduSecYears') || getVal('cvEduSecSchool')) s4.push(`- អនុវិទ្យាល័យ៖ ${getVal('cvEduSecYears')} | ${getVal('cvEduSecSchool')}`);
+      if (getVal('cvEduHighYears') || getVal('cvEduHighSchool')) s4.push(`- វិទ្យាល័យ៖ ${getVal('cvEduHighYears')} | ${getVal('cvEduHighSchool')}`);
+      if (getVal('cvEduUniYears') || getVal('cvEduUniName') || getVal('cvEduUniMajor')) {
+        s4.push(`- សាកលវិទ្យាល័យ៖ ${getVal('cvEduUniYears')} | ${getVal('cvEduUniName')} | ជំនាញ៖ ${getVal('cvEduUniMajor')} (${getVal('cvEduUniYearLevel')})`);
+      }
+      if (s4.length) {
+        lines.push('', isKm ? '4. ការអប់រំ' : '4. Education', ...s4);
+      }
 
-        const s4 = [];
-        if (getVal('cvEduSecYears') || getVal('cvEduSecSchool')) s4.push(`- អនុវិទ្យាល័យ៖ ${getVal('cvEduSecYears')} | ${getVal('cvEduSecSchool')}`);
-        if (getVal('cvEduHighYears') || getVal('cvEduHighSchool')) s4.push(`- វិទ្យាល័យ៖ ${getVal('cvEduHighYears')} | ${getVal('cvEduHighSchool')}`);
-        if (getVal('cvEduUniYears') || getVal('cvEduUniName') || getVal('cvEduUniMajor')) {
-          s4.push(`- សាកលវិទ្យាល័យ៖ ${getVal('cvEduUniYears')} | ${getVal('cvEduUniName')} | ជំនាញ៖ ${getVal('cvEduUniMajor')} (${getVal('cvEduUniYearLevel')})`);
-        }
-        if (s4.length) {
-          lines.push('', isKm ? '4. ការអប់រំ' : '4. Education', ...s4);
-        }
+      const s5 = [];
+      if (getVal('cvRef1Name')) s5.push(`- ${getVal('cvRef1Name')} | ${getVal('cvRef1Job')} | ${getVal('cvRef1Phone')}`);
+      if (getVal('cvRef2Name')) s5.push(`- ${getVal('cvRef2Name')} | ${getVal('cvRef2Job')} | ${getVal('cvRef2Phone')}`);
+      if (s5.length) {
+        lines.push('', isKm ? '5. អ្នកទទួលខុសត្រូវ (Reference)' : '5. Reference', ...s5);
+      }
 
-        const s5 = [];
-        if (getVal('cvRef1Name')) s5.push(`- ${getVal('cvRef1Name')} | ${getVal('cvRef1Job')} | ${getVal('cvRef1Phone')}`);
-        if (getVal('cvRef2Name')) s5.push(`- ${getVal('cvRef2Name')} | ${getVal('cvRef2Job')} | ${getVal('cvRef2Phone')}`);
-        if (s5.length) {
-          lines.push('', isKm ? '5. អ្នកទទួលខុសត្រូវ (Reference)' : '5. Reference', ...s5);
-        }
+      if (getVal('cvComputer')) {
+        lines.push('', isKm ? `6. ជំនាញកុំព្យូទ័រ៖ ${getVal('cvComputer')}` : `6. Computer Skills: ${getVal('cvComputer')}`);
+      }
 
-        if (getVal('cvComputer')) {
-          lines.push('', isKm ? `6. ជំនាញកុំព្យូទ័រ៖ ${getVal('cvComputer')}` : `6. Computer Skills: ${getVal('cvComputer')}`);
-        }
+      const s7 = [];
+      if (getVal('cvLangKh')) s7.push(`- ខ្មែរ៖ ${getVal('cvLangKh')}`);
+      if (getVal('cvLangEn')) s7.push(`- អង់គ្លេស៖ ${getVal('cvLangEn')}`);
+      if (getVal('cvLangOther')) s7.push(`- ផ្សេងៗ៖ ${getVal('cvLangOther')}`);
+      if (s7.length) {
+        lines.push('', isKm ? '7. ភាសា' : '7. Languages', ...s7);
+      }
 
-        const s7 = [];
-        if (getVal('cvLangKh')) s7.push(`- ខ្មែរ៖ ${getVal('cvLangKh')}`);
-        if (getVal('cvLangEn')) s7.push(`- អង់គ្លេស៖ ${getVal('cvLangEn')}`);
-        if (getVal('cvLangOther')) s7.push(`- ផ្សេងៗ៖ ${getVal('cvLangOther')}`);
-        if (s7.length) {
-          lines.push('', isKm ? '7. ភាសា' : '7. Languages', ...s7);
-        }
+      if (getVal('cvVolunteer')) {
+        lines.push('', isKm ? `8. ការងារស្ម័គ្រចិត្ត៖ ${getVal('cvVolunteer')}` : `8. Volunteer Work: ${getVal('cvVolunteer')}`);
+      }
 
-        if (getVal('cvVolunteer')) {
-          lines.push('', isKm ? `8. ការងារស្ម័គ្រចិត្ត៖ ${getVal('cvVolunteer')}` : `8. Volunteer Work: ${getVal('cvVolunteer')}`);
-        }
-
-        if (getVal('cvHobbies')) {
-          lines.push('', isKm ? `9. ចំណង់ចំណូលចិត្ត៖ ${getVal('cvHobbies')}` : `9. Hobbies: ${getVal('cvHobbies')}`);
-        }
+      if (getVal('cvHobbies')) {
+        lines.push('', isKm ? `9. ចំណង់ចំណូលចិត្ត៖ ${getVal('cvHobbies')}` : `9. Hobbies: ${getVal('cvHobbies')}`);
       }
 
       return lines.join('\n');
@@ -1983,6 +1943,7 @@
       renderProcess();
       renderFaq();
       populateOrderDropdowns();
+      updateSelectedTemplateBanner();
       updateOrderPreview();
       if (window.lucide) lucide.createIcons();
     }
@@ -2013,44 +1974,12 @@
       });
     });
 
-    document.getElementById('orderService').addEventListener('change', (e) => {
-      state.order.service = e.target.value;
-      updateOrderPreview();
-      if (window.lucide) lucide.createIcons();
-    });
-
-    document.getElementById('orderLang').addEventListener('change', (e) => {
-      state.order.docLang = e.target.value;
-      updateOrderPreview();
-    });
-
     document.getElementById('orderTemplate').addEventListener('change', (e) => {
       state.order.templateCode = e.target.value;
       renderTemplates();
+      updateSelectedTemplateBanner();
       updateOrderPreview();
       if (window.lucide) lucide.createIcons();
-    });
-
-    document.getElementById('orderRole').addEventListener('input', (e) => {
-      state.order.role = e.target.value;
-      updateOrderPreview();
-    });
-
-    document.getElementById('orderName').addEventListener('input', (e) => {
-      state.order.name = e.target.value;
-      updateOrderPreview();
-    });
-
-    document.getElementById('orderNotes').addEventListener('input', (e) => {
-      state.order.notes = e.target.value;
-      updateOrderPreview();
-    });
-
-    document.querySelectorAll('.format-checkbox').forEach(cb => {
-      cb.addEventListener('change', () => {
-        state.order.formats = Array.from(document.querySelectorAll('.format-checkbox:checked')).map(el => el.value);
-        updateOrderPreview();
-      });
     });
 
     document.getElementById('copyMsgBtn').addEventListener('click', () => {
@@ -2085,46 +2014,12 @@
       }
     });
 
-    function updateFormTabs() {
-      const fullFields = document.getElementById('fullCvFormFields');
-      const tabFull = document.getElementById('tabFullForm');
-      const tabQuick = document.getElementById('tabQuickOrder');
-      if (state.formMode === 'full') {
-        fullFields.classList.remove('hidden');
-        tabFull.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm';
-        tabFull.setAttribute('aria-selected', 'true');
-        tabQuick.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-        tabQuick.setAttribute('aria-selected', 'false');
-      } else {
-        fullFields.classList.add('hidden');
-        tabQuick.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm';
-        tabQuick.setAttribute('aria-selected', 'true');
-        tabFull.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-        tabFull.setAttribute('aria-selected', 'false');
-      }
-      updateOrderPreview();
-    }
-
-    document.getElementById('tabFullForm').addEventListener('click', () => {
-      state.formMode = 'full';
-      updateFormTabs();
-    });
-    document.getElementById('tabQuickOrder').addEventListener('click', () => {
-      state.formMode = 'quick';
-      updateFormTabs();
-    });
     document.querySelectorAll('.cv-field').forEach(el => {
       el.addEventListener('input', updateOrderPreview);
       el.addEventListener('change', updateOrderPreview);
     });
     document.getElementById('clearFormBtn').addEventListener('click', () => {
       document.querySelectorAll('.cv-field').forEach(el => { el.value = ''; });
-      document.getElementById('orderRole').value = '';
-      document.getElementById('orderName').value = '';
-      document.getElementById('orderNotes').value = '';
-      state.order.role = '';
-      state.order.name = '';
-      state.order.notes = '';
       updateOrderPreview();
       showToast(i18n[state.lang].toastCleared);
     });
@@ -2138,9 +2033,37 @@
       });
     });
 
+    document.getElementById('backToHomeBtn').addEventListener('click', () => {
+      navigateToPage('home', 'templates');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href === '#order') {
+          e.preventDefault();
+          navigateToPage('order');
+        } else if (href === '#top' || href === '#templates' || href === '#how-it-works' || href === '#faq') {
+          e.preventDefault();
+          navigateToPage('home', href.slice(1));
+        }
+      });
+    });
+
+    function syncRouteFromHash() {
+      if (window.location.hash.startsWith('#/order')) {
+        navigateToPage('order');
+      } else {
+        document.getElementById('orderPage').classList.add('hidden');
+        document.getElementById('homePage').classList.remove('hidden');
+      }
+    }
+    window.addEventListener('hashchange', syncRouteFromHash);
+    window.addEventListener('popstate', syncRouteFromHash);
+
     // Initial Render
     renderAll();
-    updateFormTabs();
+    syncRouteFromHash();
   </script>
 </body>
 </html>
