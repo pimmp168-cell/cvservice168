@@ -35,9 +35,13 @@
     };
   </script>
   <style>
-    body {
+    html, body {
       font-family: 'Inter', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .cv-paper {
       aspect-ratio: 210 / 297;
       box-shadow: 0 10px 25px -5px rgba(20, 25, 84, 0.12), 0 4px 10px -4px rgba(20, 25, 84, 0.08);
@@ -62,7 +66,7 @@
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Logo -->
       <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
         <img src="data:image/webp;base64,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" alt="CV Service Logo" class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-200/80 shadow-sm p-0.5 shrink-0" />
@@ -114,7 +118,7 @@
     <div id="homePage">
     <!-- Hero Section -->
     <section class="hero-gradient border-b border-slate-100">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-20 grid lg:grid-cols-12 gap-7 sm:gap-10 items-center">
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-semibold">
             <i data-lucide="award" class="w-3.5 h-3.5"></i>
@@ -130,7 +134,7 @@
           </p>
 
           <!-- Transparent Pricing Highlight -->
-          <div class="inline-flex flex-wrap items-center gap-2.5 sm:gap-3 rounded-2xl bg-white/95 border border-brand-200/90 px-4 py-3 shadow-sm">
+          <div class="flex sm:inline-flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 rounded-2xl bg-white/95 border border-brand-200/90 px-4 py-3 shadow-sm">
             <div class="flex items-center gap-2 pr-3 border-r border-slate-200">
               <span class="text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="heroPriceCvLabel">CV Design</span>
               <span class="text-lg sm:text-xl font-extrabold text-brand-700">$2.50</span>
@@ -141,12 +145,12 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#templates" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <a href="#templates" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all">
               <i data-lucide="layout-grid" class="w-4 h-4"></i>
               <span data-i18n="heroCtaPrimary">Browse CV Templates</span>
             </a>
-            <a href="#order" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm border border-slate-200 shadow-sm transition-all">
+            <a href="#order" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-200 shadow-sm transition-all">
               <i data-lucide="message-circle" class="w-4 h-4 text-brand-600"></i>
               <span data-i18n="heroCtaSecondary">Order on Telegram</span>
             </a>
@@ -177,7 +181,7 @@
               alt="Clean modern CV designs and workspace for CV Service"
               class="w-full max-w-full h-auto object-cover"
             />
-            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto bg-white/95 backdrop-blur rounded-xl px-4 py-3 shadow-md border border-slate-200/80 flex items-center gap-3">
+            <div class="sm:absolute sm:bottom-4 sm:left-4 bg-white/95 backdrop-blur sm:rounded-xl px-4 py-3 sm:shadow-md border-t sm:border border-slate-200/80 flex items-center gap-3">
               <div class="w-9 h-9 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
                 <i data-lucide="send" class="w-4 h-4"></i>
               </div>
@@ -204,10 +208,10 @@
           </div>
 
           <!-- Category Filter Buttons -->
-          <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+          <div id="categoryFilters" class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0"></div>
         </div>
 
-        <div id="templatesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="templatesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
       </div>
     </section>
 
@@ -236,16 +240,57 @@
     </section>
     </div>
 
+    <div id="choosePage" class="hidden">
+      <section class="py-10 sm:py-16 min-h-[75vh] bg-gradient-to-b from-brand-50/70 to-white border-t border-slate-200/70 flex items-start sm:items-center">
+        <div class="max-w-2xl w-full mx-auto px-4 sm:px-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="chooseBackHomeBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-200 shadow-sm transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span data-i18n="btnBackHome">Back to CV Templates</span>
+            </button>
+            <div id="chooseTemplateBanner" class="inline-flex items-center gap-3 bg-white rounded-xl border border-brand-200 px-3.5 py-2 shadow-sm">
+              <img id="chooseTemplateThumb" src="" alt="Selected CV Template" class="w-9 h-12 rounded object-cover object-top border border-slate-200 shrink-0" />
+              <div class="text-xs leading-snug">
+                <div class="font-bold text-brand-700" id="chooseTemplateCodeText">Code 1</div>
+                <div class="text-slate-600 font-medium" id="chooseTemplateNameText">Royal Blue Arch</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="chooseOptionLabel">Choose Option</div>
+            <div class="grid sm:grid-cols-2 gap-4" role="tablist" aria-label="CV Creation Options">
+              <button type="button" id="optUpdateCvBtn" role="tab" aria-selected="false" class="text-left rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/40 bg-white p-5 transition-all flex flex-col gap-2 shadow-sm group">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0" id="optUpdateNum">1</span>
+                  <span class="font-extrabold text-base text-slate-900 group-hover:text-brand-700" data-i18n="optUpdateTitle">Update CV</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="optUpdateDesc">Have an old CV? Just tell us what to update.</p>
+              </button>
+
+              <button type="button" id="optNewCvBtn" role="tab" aria-selected="false" class="text-left rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/40 bg-white p-5 transition-all flex flex-col gap-2 shadow-sm group">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-brand-600 text-slate-700 group-hover:text-white flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors" id="optNewNum">2</span>
+                  <span class="font-extrabold text-base text-slate-900 group-hover:text-brand-700" data-i18n="optNewTitle">Create New CV</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="optNewDesc">Fill out the 9-step form for a brand-new CV.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <div id="orderPage" class="hidden">
 
 
     <!-- Interactive Order Builder Section -->
-    <section id="order" class="py-10 sm:py-14 min-h-[75vh] bg-gradient-to-b from-brand-50/70 to-white border-t border-slate-200/70">
+    <section id="order" class="py-6 sm:py-14 min-h-[75vh] bg-gradient-to-b from-brand-50/70 to-white border-t border-slate-200/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
           <button type="button" id="backToHomeBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-200 shadow-sm transition-colors">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span data-i18n="btnBackHome">Back to CV Templates</span>
+            <span data-i18n="btnBackChoose">Back to Options</span>
           </button>
           <div id="selectedTemplateBanner" class="inline-flex items-center gap-3 bg-white rounded-xl border border-brand-200 px-3.5 py-2 shadow-sm">
             <img id="selectedTemplateThumb" src="" alt="Selected CV Template" class="w-10 h-14 rounded object-cover object-top border border-slate-200 shrink-0" />
@@ -265,7 +310,7 @@
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Form Controls -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 space-y-5">
             <!-- Compact Form Header -->
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
               <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
@@ -276,6 +321,57 @@
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                 <span data-i18n="btnClearForm">Clear</span>
               </button>
+            </div>
+
+            <!-- Option 1: Update CV Form -->
+            <div id="updateCvFields" class="hidden space-y-4">
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3.5">
+                <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
+                  <i data-lucide="file-pen-line" class="w-4 h-4 text-brand-600"></i>
+                  <span data-i18n="updateBoxTitle">Update Your Existing CV</span>
+                </h3>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="updName" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="updNameLabel">Your Name</label>
+                    <input id="updName" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Enter your name" />
+                  </div>
+                  <div>
+                    <label for="updPhone" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="updPhoneLabel">Phone / Telegram</label>
+                    <input id="updPhone" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="0xx xxx xxx" />
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="updLang" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="updLangLabel">CV Language</label>
+                    <select id="updLang" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                      <option value="English">English</option>
+                      <option value="Khmer (ភាសាខ្មែរ)">Khmer (ភាសាខ្មែរ)</option>
+                      <option value="Bilingual (Khmer + English)">Bilingual (Khmer + English)</option>
+                    </select>
+                  </div>
+                  <div class="flex items-end pb-1">
+                    <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer w-full">
+                      <input id="updAddCover" type="checkbox" class="cv-field accent-brand-600 w-4 h-4" />
+                      <span data-i18n="updAddCoverLabel">Add Cover Letter (+$0.50)</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <label for="updChanges" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="updChangesLabel">What would you like to update?</label>
+                  <textarea id="updChanges" rows="3" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. Change to new template, add latest work experience, update phone number..."></textarea>
+                </div>
+                <p class="text-xs text-slate-500 flex items-start gap-1.5">
+                  <i data-lucide="paperclip" class="w-3.5 h-3.5 text-brand-600 shrink-0 mt-0.5"></i>
+                  <span data-i18n="updAttachNote">After tapping Submit, attach your old CV (PDF/Word/Photo) and portrait photo in Telegram.</span>
+                </p>
+              </div>
+
+              <div class="pt-1">
+                <button type="button" id="submitUpdateBtn" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md transition-all">
+                  <i data-lucide="send" class="w-5 h-5"></i>
+                  <span data-i18n="btnSubmitForm">Submit</span>
+                </button>
+              </div>
             </div>
 
             <!-- Full 9-Section Client CV Info Form -->
@@ -289,27 +385,27 @@
                 <div class="grid sm:grid-cols-2 gap-3">
                   <div>
                     <label for="cvNameKh" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblNameKh">Khmer Name (ឈ្មោះភាសាខ្មែរ)</label>
-                    <input id="cvNameKh" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. សុខ ដារ៉ា" />
+                    <input id="cvNameKh" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. សុខ ដារ៉ា" />
                   </div>
                   <div>
                     <label for="cvNameEn" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblNameEn">English Name (ឈ្មោះភាសាអង់គ្លេស)</label>
-                    <input id="cvNameEn" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. SOK DARA" />
+                    <input id="cvNameEn" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. SOK DARA" />
                   </div>
                   <div>
                     <label for="cvPhone" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblPhone">Phone Number (លេខទូរសព្ទ)</label>
-                    <input id="cvPhone" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="0xx xxx xxx" />
+                    <input id="cvPhone" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="0xx xxx xxx" />
                   </div>
                   <div>
                     <label for="cvEmail" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblEmail">Email</label>
-                    <input id="cvEmail" type="email" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="name@gmail.com" />
+                    <input id="cvEmail" type="email" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="name@gmail.com" />
                   </div>
                   <div>
                     <label for="cvDob" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblDob">Date of Birth (ថ្ងៃខែឆ្នាំកំណើត)</label>
-                    <input id="cvDob" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="DD/MM/YYYY" />
+                    <input id="cvDob" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="DD/MM/YYYY" />
                   </div>
                   <div>
                     <label for="cvMarital" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblMarital">Marital Status (មានគ្រួសារ ឬ មិនទាន់មាន)</label>
-                    <select id="cvMarital" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <select id="cvMarital" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
                       <option value="">-- Select / ជ្រើសរើស --</option>
                       <option value="Single / មិនទាន់មានគ្រួសារ">Single / មិនទាន់មានគ្រួសារ</option>
                       <option value="Married / មានគ្រួសារ">Married / មានគ្រួសារ</option>
@@ -318,11 +414,11 @@
                 </div>
                 <div>
                   <label for="cvPob" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblPob">Place of Birth — Village, Commune, District, Province (ទីកន្លែងកំណើត)</label>
-                  <input id="cvPob" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ភូមិ... ឃុំ... ស្រុក... ខេត្ត..." />
+                  <input id="cvPob" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ភូមិ... ឃុំ... ស្រុក... ខេត្ត..." />
                 </div>
                 <div>
                   <label for="cvAddress" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblAddress">Current Address — Village, Sangkat, Khan, City/Province (ទីកន្លែងបច្ចុប្បន្ន)</label>
-                  <input id="cvAddress" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ភូមិ... ឃុំ/សង្កាត់... ស្រុក/ខណ្ឌ... ខេត្ត/ក្រុង..." />
+                  <input id="cvAddress" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ភូមិ... ឃុំ/សង្កាត់... ស្រុក/ខណ្ឌ... ខេត្ត/ក្រុង..." />
                 </div>
               </div>
 
@@ -334,7 +430,7 @@
                 </h3>
                 <div>
                   <label for="cvApplyPos" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblApplyPos">Job Position — type "No" if not decided yet (ឈ្មោះតួនាទីការងារ / មិនទាន់មាន ដាក់ថា No)</label>
-                  <input id="cvApplyPos" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. Accountant, Sales, or No" />
+                  <input id="cvApplyPos" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. Accountant, Sales, or No" />
                 </div>
                 <p class="text-xs font-medium text-rose-600" data-i18n="sec2Note">សម្គាល់៖ កន្លែងណាឆ្ងល់អាចសួរតាម Telegram បាន។</p>
               </div>
@@ -353,24 +449,24 @@
                 <div class="bg-white rounded-lg border border-slate-200 p-3.5 space-y-2.5">
                   <div class="text-xs font-bold text-slate-700" data-i18n="lblComp1">Company 1 (ក្រុមហ៊ុនទី១)</div>
                   <div class="grid sm:grid-cols-2 gap-2.5">
-                    <input id="cvExp1Comp" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី១" />
-                    <input id="cvExp1Pos" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
-                    <input id="cvExp1Start" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
-                    <input id="cvExp1End" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="End Date / ថ្ងៃខែឆ្នាំឈប់ ឬ បច្ចុប្បន្ន" />
+                    <input id="cvExp1Comp" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី១" />
+                    <input id="cvExp1Pos" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
+                    <input id="cvExp1Start" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
+                    <input id="cvExp1End" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="End Date / ថ្ងៃខែឆ្នាំឈប់ ឬ បច្ចុប្បន្ន" />
                   </div>
-                  <textarea id="cvExp1Duty" rows="2" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Responsibilities / ទំនួលខុសត្រូវលើការងារ..."></textarea>
+                  <textarea id="cvExp1Duty" rows="2" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Responsibilities / ទំនួលខុសត្រូវលើការងារ..."></textarea>
                 </div>
 
                 <!-- Company 2 -->
                 <div class="bg-white rounded-lg border border-slate-200 p-3.5 space-y-2.5">
                   <div class="text-xs font-bold text-slate-700" data-i18n="lblComp2">Company 2 (ក្រុមហ៊ុនទី២ — Optional)</div>
                   <div class="grid sm:grid-cols-2 gap-2.5">
-                    <input id="cvExp2Comp" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី២" />
-                    <input id="cvExp2Pos" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
-                    <input id="cvExp2Start" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
-                    <input id="cvExp2End" type="text" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="End Date / ថ្ងៃខែឆ្នាំឈប់" />
+                    <input id="cvExp2Comp" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី២" />
+                    <input id="cvExp2Pos" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
+                    <input id="cvExp2Start" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
+                    <input id="cvExp2End" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="End Date / ថ្ងៃខែឆ្នាំឈប់" />
                   </div>
-                  <textarea id="cvExp2Duty" rows="2" class="cv-field w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Responsibilities / ទំនួលខុសត្រូវលើការងារ..."></textarea>
+                  <textarea id="cvExp2Duty" rows="2" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Responsibilities / ទំនួលខុសត្រូវលើការងារ..."></textarea>
                 </div>
               </div>
 
@@ -381,18 +477,18 @@
                   <span data-i18n="sec4Title">Education (ការអប់រំ នៅសាលា)</span>
                 </h3>
                 <div class="grid sm:grid-cols-12 gap-2.5">
-                  <input id="cvEduSecYears" type="text" class="cv-field sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary Years (2015-2018)" />
-                  <input id="cvEduSecSchool" type="text" class="cv-field sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary School Name / ឈ្មោះអនុវិទ្យាល័យ" />
+                  <input id="cvEduSecYears" type="text" class="cv-field text-base sm:text-sm sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary Years (2015-2018)" />
+                  <input id="cvEduSecSchool" type="text" class="cv-field text-base sm:text-sm sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary School Name / ឈ្មោះអនុវិទ្យាល័យ" />
                 </div>
                 <div class="grid sm:grid-cols-12 gap-2.5">
-                  <input id="cvEduHighYears" type="text" class="cv-field sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Years (2018-2021)" />
-                  <input id="cvEduHighSchool" type="text" class="cv-field sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Name / ឈ្មោះវិទ្យាល័យ" />
+                  <input id="cvEduHighYears" type="text" class="cv-field text-base sm:text-sm sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Years (2018-2021)" />
+                  <input id="cvEduHighSchool" type="text" class="cv-field text-base sm:text-sm sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Name / ឈ្មោះវិទ្យាល័យ" />
                 </div>
                 <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
-                  <input id="cvEduUniYears" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Years / ឆ្នាំសាកលវិទ្យាល័យ" />
-                  <input id="cvEduUniName" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Name / ឈ្មោះសាកលវិទ្យាល័យ" />
-                  <input id="cvEduUniMajor" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Major / រៀនជំនាញអ្វី" />
-                  <input id="cvEduUniYearLevel" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Year Level or Graduated / ឆ្នាំទីប៉ុន្មាន" />
+                  <input id="cvEduUniYears" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Years / ឆ្នាំសាកលវិទ្យាល័យ" />
+                  <input id="cvEduUniName" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Name / ឈ្មោះសាកលវិទ្យាល័យ" />
+                  <input id="cvEduUniMajor" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Major / រៀនជំនាញអ្វី" />
+                  <input id="cvEduUniYearLevel" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Year Level or Graduated / ឆ្នាំទីប៉ុន្មាន" />
                 </div>
               </div>
 
@@ -404,14 +500,14 @@
                 </h3>
                 <p class="text-xs text-slate-600" data-i18n="sec5Note">Can be a teacher, manager, or trusted family member — 1 or 2 people (អាចជាគ្រូបង្រៀន បងប្អូន ម៉ាក់ប៉ា ឬអ្នកជឿទុកចិត្ត — ១ ឬ ២ នាក់)។</p>
                 <div class="grid sm:grid-cols-3 gap-2.5">
-                  <input id="cvRef1Name" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 1 Name / ឈ្មោះទី១" />
-                  <input id="cvRef1Job" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
-                  <input id="cvRef1Phone" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
+                  <input id="cvRef1Name" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 1 Name / ឈ្មោះទី១" />
+                  <input id="cvRef1Job" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
+                  <input id="cvRef1Phone" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
                 </div>
                 <div class="grid sm:grid-cols-3 gap-2.5">
-                  <input id="cvRef2Name" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 2 Name (Optional)" />
-                  <input id="cvRef2Job" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
-                  <input id="cvRef2Phone" type="text" class="cv-field rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
+                  <input id="cvRef2Name" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 2 Name (Optional)" />
+                  <input id="cvRef2Job" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
+                  <input id="cvRef2Phone" type="text" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
                 </div>
               </div>
 
@@ -422,7 +518,7 @@
                     <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">6</span>
                     <span data-i18n="sec6Title">Computer Skills (ជំនាញកុំព្យូទ័រ)</span>
                   </h3>
-                  <textarea id="cvComputer" rows="3" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Microsoft Word, PowerPoint, Excel, Internet & Email..."></textarea>
+                  <textarea id="cvComputer" rows="3" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Microsoft Word, PowerPoint, Excel, Internet & Email..."></textarea>
                 </div>
 
                 <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
@@ -430,9 +526,9 @@
                     <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">7</span>
                     <span data-i18n="sec7Title">Languages (ភាសា — និយាយ ស្តាប់ សរសេរ)</span>
                   </h3>
-                  <input id="cvLangKh" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Khmer / ភាសាខ្មែរ (e.g. Native / មេរៀនដើម)" />
-                  <input id="cvLangEn" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="English / ភាសាអង់គ្លេស (e.g. Medium / Good)" />
-                  <input id="cvLangOther" type="text" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Other Languages / ភាសាផ្សេងៗ (Optional)" />
+                  <input id="cvLangKh" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Khmer / ភាសាខ្មែរ (e.g. Native / មេរៀនដើម)" />
+                  <input id="cvLangEn" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="English / ភាសាអង់គ្លេស (e.g. Medium / Good)" />
+                  <input id="cvLangOther" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Other Languages / ភាសាផ្សេងៗ (Optional)" />
                 </div>
               </div>
 
@@ -443,7 +539,7 @@
                     <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">8</span>
                     <span data-i18n="sec8Title">Volunteer Work (ការងារស្ម័គ្រចិត្ត)</span>
                   </h3>
-                  <textarea id="cvVolunteer" rows="2" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Scouts, UYFC, Red Cross... (បើអត់ មិនបាច់ដាក់)"></textarea>
+                  <textarea id="cvVolunteer" rows="2" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Scouts, UYFC, Red Cross... (បើអត់ មិនបាច់ដាក់)"></textarea>
                 </div>
 
                 <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
@@ -451,13 +547,13 @@
                     <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">9</span>
                     <span data-i18n="sec9Title">Hobbies (ចំណង់ចំណូលចិត្ត)</span>
                   </h3>
-                  <textarea id="cvHobbies" rows="2" class="cv-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. លេងបាល់, លេងអុក, អានសៀវភៅ..."></textarea>
+                  <textarea id="cvHobbies" rows="2" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. លេងបាល់, លេងអុក, អានសៀវភៅ..."></textarea>
                 </div>
               </div>
 
               <!-- Submit Button -->
               <div class="pt-2">
-                <button type="button" id="submitFormBtn" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md transition-all">
+                <button type="button" id="submitFormBtn" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md transition-all">
                   <i data-lucide="send" class="w-5 h-5"></i>
                   <span data-i18n="btnSubmitForm">Submit</span>
                 </button>
@@ -570,7 +666,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2">
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden justify-center sm:justify-start bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
     <span id="toastText">Copied to clipboard!</span>
   </div>
@@ -589,6 +685,19 @@
         tabQuickOrder: 'Quick Order',
         btnClearForm: 'Clear',
         btnBackHome: 'Back to CV Templates',
+        btnBackChoose: 'Back to Options',
+        chooseOptionLabel: 'Choose Option',
+        optUpdateTitle: 'Update CV',
+        optUpdateDesc: 'Have an old CV? Just tell us what to update.',
+        optNewTitle: 'Create New CV',
+        optNewDesc: 'Fill out the 9-step form for a brand-new CV.',
+        updateBoxTitle: 'Update Your Existing CV',
+        updNameLabel: 'Your Name',
+        updPhoneLabel: 'Phone / Telegram',
+        updLangLabel: 'CV Language',
+        updAddCoverLabel: 'Add Cover Letter (+$0.50)',
+        updChangesLabel: 'What would you like to update?',
+        updAttachNote: 'After tapping Submit, attach your old CV (PDF/Word/Photo) and portrait photo in Telegram.',
         sec1Title: '1. Personal Information',
         lblNameKh: 'Khmer Name',
         lblNameEn: 'English Name',
@@ -680,6 +789,19 @@
         tabQuickOrder: 'កុម្ម៉ង់រហ័ស',
         btnClearForm: 'លុបចេញ',
         btnBackHome: 'ត្រឡប់ទៅមើលគំរូ CV',
+        btnBackChoose: 'ត្រឡប់ទៅជ្រើសរើសជម្រើស',
+        chooseOptionLabel: 'ជ្រើសរើសជម្រើសធ្វើ CV',
+        optUpdateTitle: 'កែប្រែ CV ចាស់',
+        optUpdateDesc: 'មាន CV ចាស់ស្រាប់? គ្រាន់តែប្រាប់កន្លែងដែលចង់កែ។',
+        optNewTitle: 'បង្កើត CV ថ្មី',
+        optNewDesc: 'បំពេញទម្រង់ ៩ ចំណុចសម្រាប់ធ្វើ CV ថ្មី។',
+        updateBoxTitle: 'ព័ត៌មានសម្រាប់កែប្រែ CV ចាស់',
+        updNameLabel: 'ឈ្មោះរបស់អ្នក',
+        updPhoneLabel: 'លេខទូរសព្ទ / Telegram',
+        updLangLabel: 'ភាសា CV',
+        updAddCoverLabel: 'បន្ថែម Cover Letter (+$0.50)',
+        updChangesLabel: 'តើអ្នកចង់កែប្រែ ឬបន្ថែមអ្វីខ្លះ?',
+        updAttachNote: 'បន្ទាប់ពីចុចបញ្ជូន សូមផ្ញើឯកសារ CV ចាស់ (PDF/Word/រូបថត) និងរូបថតផ្ទាល់ខ្លួនតាម Telegram។',
         sec1Title: '១. ព័ត៌មានផ្ទាល់ខ្លួន',
         lblNameKh: 'ឈ្មោះភាសាខ្មែរ',
         lblNameEn: 'ឈ្មោះភាសាអង់គ្លេស',
@@ -1585,7 +1707,7 @@
       activeCategory: 'all',
       openFaqIndex: 0,
       modalTemplateCode: null,
-      formMode: 'full',
+      cvOption: 'new',
       order: {
         service: 'cv-cover',
         docLang: 'bilingual',
@@ -1650,7 +1772,7 @@
       container.innerHTML = categories.map(cat => {
         const active = state.activeCategory === cat.id;
         return `
-          <button type="button" data-category="${cat.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+          <button type="button" data-category="${cat.id}" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition-all border ${
             active
               ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
               : 'bg-white text-slate-600 border-slate-200 hover:border-brand-300 hover:text-brand-700'
@@ -1682,17 +1804,17 @@
         const isChosen = state.order.templateCode === t.code;
         return `
           <div data-card-img-code="${t.code}" class="group cursor-pointer bg-white rounded-2xl border ${isChosen ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200 hover:border-brand-300'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-            <div class="p-4 bg-slate-100/80 relative flex justify-center">
-              <div class="w-56 sm:w-52 transition-transform duration-200 group-hover:-translate-y-1">
+            <div class="p-2 sm:p-3.5 bg-slate-100/80 relative flex justify-center">
+              <div class="w-full max-w-[210px] transition-transform duration-200 group-hover:-translate-y-1">
                 ${renderMiniCvMockup(t, false)}
               </div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-brand-700 border border-brand-200 text-xs font-extrabold shadow-sm">
+              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/95 text-brand-700 border border-brand-200 text-[11px] sm:text-xs font-extrabold shadow-sm">
                 ${t.code}
               </span>
             </div>
-            <div class="p-4">
-              <h3 class="font-bold text-slate-900 text-sm sm:text-base">${copy.name}</h3>
-              <p class="text-xs text-slate-500 mt-1">${copy.bestFor}</p>
+            <div class="p-2.5 sm:p-4">
+              <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug line-clamp-1">${copy.name}</h3>
+              <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 line-clamp-2">${copy.bestFor}</p>
             </div>
           </div>
         `;
@@ -1725,37 +1847,53 @@
 
     function updateSelectedTemplateBanner() {
       const t = templatesData.find(item => item.code === state.order.templateCode);
-      const banner = document.getElementById('selectedTemplateBanner');
-      const thumb = document.getElementById('selectedTemplateThumb');
-      const codeEl = document.getElementById('selectedTemplateCodeText');
-      const nameEl = document.getElementById('selectedTemplateNameText');
-      if (!banner) return;
-      if (t) {
-        banner.classList.remove('hidden');
-        thumb.src = t.image;
-        thumb.alt = `${t.code} - ${t[state.lang].name}`;
-        codeEl.textContent = t.code;
-        nameEl.textContent = t[state.lang].name;
-      } else {
-        banner.classList.add('hidden');
-      }
+      const pairs = [
+        ['selectedTemplateBanner', 'selectedTemplateThumb', 'selectedTemplateCodeText', 'selectedTemplateNameText'],
+        ['chooseTemplateBanner', 'chooseTemplateThumb', 'chooseTemplateCodeText', 'chooseTemplateNameText']
+      ];
+      pairs.forEach(([bId, tId, cId, nId]) => {
+        const banner = document.getElementById(bId);
+        const thumb = document.getElementById(tId);
+        const codeEl = document.getElementById(cId);
+        const nameEl = document.getElementById(nId);
+        if (!banner) return;
+        if (t) {
+          banner.classList.remove('hidden');
+          thumb.src = t.image;
+          thumb.alt = `${t.code} - ${t[state.lang].name}`;
+          codeEl.textContent = t.code;
+          nameEl.textContent = t[state.lang].name;
+        } else {
+          banner.classList.add('hidden');
+        }
+      });
     }
 
     function navigateToPage(page, scrollTargetId = null) {
       const homePage = document.getElementById('homePage');
+      const choosePage = document.getElementById('choosePage');
       const orderPage = document.getElementById('orderPage');
-      if (page === 'order') {
-        homePage.classList.add('hidden');
-        orderPage.classList.remove('hidden');
+
+      homePage.classList.toggle('hidden', page !== 'home');
+      choosePage.classList.toggle('hidden', page !== 'choose');
+      orderPage.classList.toggle('hidden', page !== 'order');
+
+      if (page === 'choose') {
         updateSelectedTemplateBanner();
-        if (window.location.hash !== '#/order') {
-          try { history.pushState(null, '', '#/order'); } catch (e) { window.location.hash = '#/order'; }
+        if (window.location.hash !== '#/choose') {
+          try { history.pushState(null, '', '#/choose'); } catch (e) { window.location.hash = '#/choose'; }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (page === 'order') {
+        updateSelectedTemplateBanner();
+        updateCvOptionUI();
+        const targetHash = state.cvOption === 'update' ? '#/order/update' : '#/order/new';
+        if (window.location.hash !== targetHash) {
+          try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        orderPage.classList.add('hidden');
-        homePage.classList.remove('hidden');
-        if (window.location.hash === '#/order') {
+        if (window.location.hash.startsWith('#/')) {
           try { history.pushState(null, '', '#/'); } catch (e) { window.location.hash = '#/'; }
         }
         if (scrollTargetId && scrollTargetId !== 'top') {
@@ -1778,7 +1916,7 @@
       if (window.lucide) lucide.createIcons();
       showToast(i18n[state.lang].toastSelected);
       if (openFormPage) {
-        navigateToPage('order');
+        navigateToPage('choose');
       }
     }
 
@@ -1843,13 +1981,38 @@
 
     function buildTelegramMessage() {
       const isKm = state.lang === 'km';
+      if (state.cvOption === 'update') {
+        const addCover = document.getElementById('updAddCover') && document.getElementById('updAddCover').checked;
+        const lines = isKm
+          ? [
+              'សួស្តី សេវាកម្ម ធ្វើ CV! ខ្ញុំចង់កែប្រែ CV ចាស់ (Update CV)៖',
+              `• ប្រភេទ៖ 1. កែប្រែ CV ចាស់ (Update CV)`,
+              `• លេខកូដគំរូ៖ ${state.order.templateCode}`,
+              `• ភាសា៖ ${getVal('updLang') || 'English'}`
+            ]
+          : [
+              'Hello CV Service! I would like to Update my CV:',
+              `• Option: 1. Update CV`,
+              `• Template: ${state.order.templateCode}`,
+              `• Language: ${getVal('updLang') || 'English'}`
+            ];
+        if (addCover) lines.push(isKm ? '• បន្ថែម៖ Cover Letter (+$0.50)' : '• Add-on: Cover Letter (+$0.50)');
+        if (getVal('updName')) lines.push(isKm ? `• ឈ្មោះ៖ ${getVal('updName')}` : `• Name: ${getVal('updName')}`);
+        if (getVal('updPhone')) lines.push(isKm ? `• លេខទូរសព្ទ៖ ${getVal('updPhone')}` : `• Phone: ${getVal('updPhone')}`);
+        if (getVal('updChanges')) lines.push(isKm ? `• កន្លែងត្រូវកែប្រែ៖ ${getVal('updChanges')}` : `• Changes Needed: ${getVal('updChanges')}`);
+        lines.push('', isKm ? '(ខ្ញុំនឹងផ្ញើឯកសារ CV ចាស់ និងរូបថតភ្ជាប់មកជាមួយ)' : '(I will attach my old CV and photo here in Telegram)');
+        return lines.join('\n');
+      }
+
       const lines = isKm
         ? [
-            'សួស្តី សេវាកម្ម ធ្វើ CV! ខ្ញុំសូមផ្ញើព័ត៌មានសម្រាប់ធ្វើ CV៖',
+            'សួស្តី សេវាកម្ម ធ្វើ CV! ខ្ញុំចង់បង្កើត CV ថ្មី (Create New CV)៖',
+            `• ប្រភេទ៖ 2. បង្កើត CV ថ្មី (Create New CV)`,
             `• លេខកូដគំរូ៖ ${state.order.templateCode}`
           ]
         : [
-            'Hello CV Service! Here is my CV information:',
+            'Hello CV Service! I would like to Create a New CV:',
+            `• Option: 2. Create New CV`,
             `• Template: ${state.order.templateCode}`
           ];
 
@@ -2026,6 +2189,54 @@
       el.addEventListener('input', updateOrderPreview);
       el.addEventListener('change', updateOrderPreview);
     });
+    function updateCvOptionUI() {
+      const updateBox = document.getElementById('updateCvFields');
+      const newBox = document.getElementById('fullCvFormFields');
+      const btnUpdate = document.getElementById('optUpdateCvBtn');
+      const btnNew = document.getElementById('optNewCvBtn');
+      const numUpdate = document.getElementById('optUpdateNum');
+      const numNew = document.getElementById('optNewNum');
+      const isUpdate = state.cvOption === 'update';
+
+      updateBox.classList.toggle('hidden', !isUpdate);
+      newBox.classList.toggle('hidden', isUpdate);
+
+      btnUpdate.setAttribute('aria-selected', String(isUpdate));
+      btnNew.setAttribute('aria-selected', String(!isUpdate));
+
+      if (isUpdate) {
+        btnUpdate.className = 'text-left rounded-xl border-2 p-3.5 transition-all flex flex-col gap-1 border-brand-600 bg-brand-50/50 shadow-sm';
+        numUpdate.className = 'w-6 h-6 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold';
+        btnNew.className = 'text-left rounded-xl border-2 p-3.5 transition-all flex flex-col gap-1 border-slate-200 bg-white hover:border-brand-300';
+        numNew.className = 'w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-extrabold';
+      } else {
+        btnNew.className = 'text-left rounded-xl border-2 p-3.5 transition-all flex flex-col gap-1 border-brand-600 bg-brand-50/50 shadow-sm';
+        numNew.className = 'w-6 h-6 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold';
+        btnUpdate.className = 'text-left rounded-xl border-2 p-3.5 transition-all flex flex-col gap-1 border-slate-200 bg-white hover:border-brand-300';
+        numUpdate.className = 'w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-extrabold';
+      }
+      updateOrderPreview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function submitOrderToTelegram() {
+      const text = buildTelegramMessage();
+      copyTextFallback(text);
+      showToast(i18n[state.lang].toastSubmitted);
+      const url = `https://t.me/+855973775430?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('optUpdateCvBtn').addEventListener('click', () => {
+      state.cvOption = 'update';
+      navigateToPage('order');
+    });
+    document.getElementById('optNewCvBtn').addEventListener('click', () => {
+      state.cvOption = 'new';
+      navigateToPage('order');
+    });
+    document.getElementById('submitUpdateBtn').addEventListener('click', submitOrderToTelegram);
+
     document.getElementById('submitFormBtn').addEventListener('click', () => {
       const text = buildTelegramMessage();
       copyTextFallback(text);
@@ -2035,7 +2246,7 @@
     });
 
     document.getElementById('clearFormBtn').addEventListener('click', () => {
-      document.querySelectorAll('.cv-field').forEach(el => { el.value = ''; });
+      document.querySelectorAll('.cv-field').forEach(el => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
       updateOrderPreview();
       showToast(i18n[state.lang].toastCleared);
     });
@@ -2049,8 +2260,11 @@
       });
     });
 
-    document.getElementById('backToHomeBtn').addEventListener('click', () => {
+    document.getElementById('chooseBackHomeBtn').addEventListener('click', () => {
       navigateToPage('home', 'templates');
+    });
+    document.getElementById('backToHomeBtn').addEventListener('click', () => {
+      navigateToPage('choose');
     });
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -2058,7 +2272,7 @@
         const href = link.getAttribute('href');
         if (href === '#order') {
           e.preventDefault();
-          navigateToPage('order');
+          navigateToPage('choose');
         } else if (href === '#top' || href === '#templates' || href === '#how-it-works' || href === '#faq') {
           e.preventDefault();
           navigateToPage('home', href.slice(1));
@@ -2067,18 +2281,42 @@
     });
 
     function syncRouteFromHash() {
-      if (window.location.hash.startsWith('#/order')) {
-        navigateToPage('order');
+      const h = window.location.hash;
+      const homePage = document.getElementById('homePage');
+      const choosePage = document.getElementById('choosePage');
+      const orderPage = document.getElementById('orderPage');
+      if (h === '#/order/update') {
+        state.cvOption = 'update';
+        homePage.classList.add('hidden');
+        choosePage.classList.add('hidden');
+        orderPage.classList.remove('hidden');
+        updateSelectedTemplateBanner();
+        updateCvOptionUI();
+      } else if (h === '#/order/new' || h === '#/order') {
+        state.cvOption = 'new';
+        homePage.classList.add('hidden');
+        choosePage.classList.add('hidden');
+        orderPage.classList.remove('hidden');
+        updateSelectedTemplateBanner();
+        updateCvOptionUI();
+      } else if (h === '#/choose') {
+        homePage.classList.add('hidden');
+        orderPage.classList.add('hidden');
+        choosePage.classList.remove('hidden');
+        updateSelectedTemplateBanner();
       } else {
-        document.getElementById('orderPage').classList.add('hidden');
-        document.getElementById('homePage').classList.remove('hidden');
+        choosePage.classList.add('hidden');
+        orderPage.classList.add('hidden');
+        homePage.classList.remove('hidden');
       }
+      if (window.lucide) lucide.createIcons();
     }
     window.addEventListener('hashchange', syncRouteFromHash);
     window.addEventListener('popstate', syncRouteFromHash);
 
     // Initial Render
     renderAll();
+    updateCvOptionUI();
     syncRouteFromHash();
   </script>
 </body>
