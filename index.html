@@ -455,9 +455,13 @@
                 </div>
               </div>
 
-              <!-- Photo & Accuracy Reminder -->
-              <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs leading-relaxed text-amber-950 space-y-1.5">
-                <div class="font-bold text-rose-700" data-i18n="reminderTitle">សូមពិនិត្យព័ត៌មានឱ្យបានត្រឹមត្រូវ និងគ្រប់ចំណុច ដើម្បីកុំឱ្យយឺតយ៉ាវ</div>
+              <!-- Submit Button -->
+              <div class="pt-2">
+                <button type="button" id="submitFormBtn" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md transition-all">
+                  <i data-lucide="send" class="w-5 h-5"></i>
+                  <span data-i18n="btnSubmitForm">Submit</span>
+                </button>
+              </div>
                 <p data-i18n="reminderPhoto">• សូមភ្ជាប់មកជាមួយរូបភាព (ដូចកាតសិស្សពាក់អាវស ឬអាវអ្នកធ្វើការងារ អាវធំ — បើមិនមាន អាចផ្ញើរូបថតធម្មតាសិនបាន ដូចជាសែលហ្វីជាដើម) ពេលផ្ញើតាម Telegram។</p>
               </div>
             </div>
@@ -611,6 +615,8 @@
         reminderTitle: 'Please check that all details are accurate to avoid delays.',
         reminderPhoto: '• Please attach your photo in Telegram (student/formal/suit photo — or a clear casual selfie if you do not have a formal photo yet).',
         toastCleared: 'Form cleared.',
+        btnSubmitForm: 'Submit',
+        toastSubmitted: 'Opening Telegram with your CV info (also copied to clipboard).',
         navOrder: 'Order Now',
         heroBadge: 'Trusted by 4.8K+ Followers on Facebook',
         heroTitle: 'Stand Out & Get Hired Faster with a Professional CV',
@@ -700,6 +706,8 @@
         reminderTitle: 'សូមពិនិត្យព័ត៌មានឱ្យបានត្រឹមត្រូវ និងគ្រប់ចំណុច ដើម្បីកុំឱ្យយឺតយ៉ាវ',
         reminderPhoto: '• សូមភ្ជាប់មកជាមួយរូបភាព (ដូចកាតសិស្សពាក់អាវស ឬអាវអ្នកធ្វើការងារ អាវធំ — បើមិនមាន អាចដាក់រូបថតធម្មតាសិនបាន ដូចជាសែលហ្វីជាដើម) ពេលផ្ញើតាម Telegram។',
         toastCleared: 'បានលុបព័ត៌មានក្នុងទម្រង់រួចរាល់។',
+        btnSubmitForm: 'បញ្ជូនព័ត៌មាន (Submit)',
+        toastSubmitted: 'កំពុងបើក Telegram ជាមួយព័ត៌មាន CV របស់អ្នក (បានចម្លងទុកផងដែរ)។',
         navOrder: 'កុម្ម៉ង់ឥឡូវ',
         heroBadge: 'ទទួលបានការគាំទ្រពីអ្នកតាមដាន 4.8K+ លើ Facebook',
         heroTitle: 'បង្កើនឱកាសជាប់សម្ភាសន៍ ជាមួយ CV ដ៏ស្រស់ស្អាត និងមានជំនាញវិជ្ជាជីវៈ',
@@ -2018,6 +2026,14 @@
       el.addEventListener('input', updateOrderPreview);
       el.addEventListener('change', updateOrderPreview);
     });
+    document.getElementById('submitFormBtn').addEventListener('click', () => {
+      const text = buildTelegramMessage();
+      copyTextFallback(text);
+      showToast(i18n[state.lang].toastSubmitted);
+      const url = `https://t.me/+855973775430?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
     document.getElementById('clearFormBtn').addEventListener('click', () => {
       document.querySelectorAll('.cv-field').forEach(el => { el.value = ''; });
       updateOrderPreview();
