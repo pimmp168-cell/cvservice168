@@ -622,8 +622,8 @@
 
   <!-- Template Preview Modal -->
   <div id="templateModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 sticky top-0 bg-white z-10">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-fade-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white shrink-0">
         <div>
           <span id="modalCodeBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold mb-1">Code 39</span>
           <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Template Preview</h3>
@@ -633,29 +633,32 @@
         </button>
       </div>
 
-      <div class="p-6 grid sm:grid-cols-12 gap-6 items-start">
+      <div class="p-6 overflow-y-auto flex-1 grid sm:grid-cols-12 gap-6 items-start">
         <div id="modalPreviewSlot" class="sm:col-span-6"></div>
         <div class="sm:col-span-6 space-y-4">
           <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
           <div class="space-y-2 text-xs text-slate-700 bg-slate-50 rounded-xl p-4 border border-slate-200">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-500" data-i18n="modalBestForLabel">Best For</span>
-              <span id="modalBestFor" class="font-bold text-slate-800"></span>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-slate-500 shrink-0" data-i18n="modalBestForLabel">Best For</span>
+              <span id="modalBestFor" class="font-bold text-slate-800 text-right"></span>
             </div>
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-500" data-i18n="modalLangLabel">Languages</span>
-              <span id="modalLangs" class="font-bold text-slate-800"></span>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-slate-500 shrink-0" data-i18n="modalLangLabel">Languages</span>
+              <span id="modalLangs" class="font-bold text-slate-800 text-right"></span>
             </div>
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-500" data-i18n="modalFilesLabel">Delivered Files</span>
-              <span class="font-bold text-slate-800">PDF, PPTX, JPG/PNG</span>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold text-slate-500 shrink-0" data-i18n="modalFilesLabel">Delivered Files</span>
+              <span class="font-bold text-slate-800 text-right">PDF, PPTX, JPG/PNG</span>
             </div>
           </div>
-          <button type="button" id="useTemplateBtn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors">
-            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-            <span data-i18n="btnUseTemplate">Select This Template</span>
-          </button>
         </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-white shrink-0">
+        <button type="button" id="useTemplateBtn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span data-i18n="btnUseTemplate">Select This Template</span>
+        </button>
       </div>
     </div>
   </div>
@@ -869,7 +872,7 @@
         modalBestForLabel: 'ស័ក្តិសមសម្រាប់',
         modalLangLabel: 'ភាសាដែលអាចធ្វើបាន',
         modalFilesLabel: 'ឯកសារដែលទទួលបាន',
-        btnUseTemplate: 'ជ្រើសរើសគំរូនេះ',
+        btnUseTemplate: 'ជ្រើសរើសទម្រង់នេះ',
         btnSelectPackage: 'ជ្រើសរើសកញ្ចប់នេះ',
         btnSelectedPackage: 'បានជ្រើសរើសហើយ',
         btnPreview: 'មើលគំរូធំ',
