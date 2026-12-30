@@ -70,6 +70,29 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.25s ease-out forwards;
     }
+    /* Fix mobile horizontal overflow */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    main, section, .grid > *, #orderPage, #order, #fullCvFormFields {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .cv-field, #orderTemplate, input, select, textarea {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+    #messagePreview {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      overflow-x: hidden;
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-800">
@@ -126,7 +149,7 @@
     <div id="homePage">
     <!-- Hero Section -->
     <section class="hero-gradient border-b border-slate-100">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-20 grid lg:grid-cols-12 gap-7 sm:gap-10 items-center">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-semibold">
             <i data-lucide="award" class="w-3.5 h-3.5"></i>
@@ -231,7 +254,7 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="processTitle">How to Order Your CV in 4 Easy Steps</h2>
         </div>
 
-        <div id="processGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div id="processGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
       </div>
     </section>
     </div>
@@ -255,7 +278,7 @@
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-4">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="chooseOptionLabel">Choose Option</div>
-            <div class="grid sm:grid-cols-2 gap-4" role="tablist" aria-label="CV Creation Options">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" role="tablist" aria-label="CV Creation Options">
               <button type="button" id="optUpdateCvBtn" role="tab" aria-selected="false" class="text-left rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/40 bg-white p-5 transition-all flex flex-col gap-2 shadow-sm group">
                 <div class="flex items-center gap-2.5">
                   <span class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0" id="optUpdateNum">1</span>
@@ -304,7 +327,7 @@
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Form Controls -->
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 space-y-5">
             <!-- Compact Form Header -->
@@ -326,7 +349,7 @@
                   <i data-lucide="file-pen-line" class="w-4 h-4 text-brand-600"></i>
                   <span data-i18n="updateBoxTitle">Update Your Existing CV</span>
                 </h3>
-                <div class="grid sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="updName" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="updNameLabel">Your Name</label>
                     <input id="updName" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Enter your name" />
@@ -336,7 +359,7 @@
                     <input id="updPhone" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="0xx xxx xxx" />
                   </div>
                 </div>
-                <div class="grid sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="updLang" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="updLangLabel">CV Language</label>
                     <select id="updLang" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
@@ -378,7 +401,7 @@
                   <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">1</span>
                   <span data-i18n="sec1Title">Personal Information (ព័ត៌មានផ្ទាល់ខ្លួន)</span>
                 </h3>
-                <div class="grid sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="cvNameKh" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lblNameKh">Khmer Name (ឈ្មោះភាសាខ្មែរ)</label>
                     <input id="cvNameKh" type="text" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="ឧ. សុខ ដារ៉ា" />
@@ -444,7 +467,7 @@
                 <!-- Company 1 -->
                 <div class="bg-white rounded-lg border border-slate-200 p-3.5 space-y-2.5">
                   <div class="text-xs font-bold text-slate-700" data-i18n="lblComp1">Company 1 (ក្រុមហ៊ុនទី១)</div>
-                  <div class="grid sm:grid-cols-2 gap-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input id="cvExp1Comp" type="text" aria-label="Company 1 Name" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី១" />
                     <input id="cvExp1Pos" type="text" aria-label="Company 1 Position" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
                     <input id="cvExp1Start" type="text" aria-label="Company 1 Start Date" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
@@ -456,7 +479,7 @@
                 <!-- Company 2 -->
                 <div class="bg-white rounded-lg border border-slate-200 p-3.5 space-y-2.5">
                   <div class="text-xs font-bold text-slate-700" data-i18n="lblComp2">Company 2 (ក្រុមហ៊ុនទី២ — Optional)</div>
-                  <div class="grid sm:grid-cols-2 gap-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input id="cvExp2Comp" type="text" aria-label="Company 2 Name" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Company Name / ឈ្មោះក្រុមហ៊ុនទី២" />
                     <input id="cvExp2Pos" type="text" aria-label="Company 2 Position" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Position / តួនាទី" />
                     <input id="cvExp2Start" type="text" aria-label="Company 2 Start Date" class="cv-field text-base sm:text-sm w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Start Date / ថ្ងៃខែឆ្នាំចាប់ផ្តើម" />
@@ -472,15 +495,15 @@
                   <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">4</span>
                   <span data-i18n="sec4Title">Education (ការអប់រំ នៅសាលា)</span>
                 </h3>
-                <div class="grid sm:grid-cols-12 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                   <input id="cvEduSecYears" type="text" aria-label="Secondary School Years" class="cv-field text-base sm:text-sm sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary Years (2015-2018)" />
                   <input id="cvEduSecSchool" type="text" aria-label="Secondary School Name" class="cv-field text-base sm:text-sm sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Secondary School Name / ឈ្មោះអនុវិទ្យាល័យ" />
                 </div>
-                <div class="grid sm:grid-cols-12 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                   <input id="cvEduHighYears" type="text" aria-label="High School Years" class="cv-field text-base sm:text-sm sm:col-span-4 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Years (2018-2021)" />
                   <input id="cvEduHighSchool" type="text" aria-label="High School Name" class="cv-field text-base sm:text-sm sm:col-span-8 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="High School Name / ឈ្មោះវិទ្យាល័យ" />
                 </div>
-                <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                   <input id="cvEduUniYears" type="text" aria-label="University Years" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Years / ឆ្នាំសាកលវិទ្យាល័យ" />
                   <input id="cvEduUniName" type="text" aria-label="University Name" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="University Name / ឈ្មោះសាកលវិទ្យាល័យ" />
                   <input id="cvEduUniMajor" type="text" aria-label="University Major" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Major / រៀនជំនាញអ្វី" />
@@ -495,12 +518,12 @@
                   <span data-i18n="sec5Title">Reference (អ្នកទទួលខុសត្រូវលើ)</span>
                 </h3>
                 <p class="text-xs text-slate-600" data-i18n="sec5Note">Can be a teacher, manager, or trusted family member — 1 or 2 people (អាចជាគ្រូបង្រៀន បងប្អូន ម៉ាក់ប៉ា ឬអ្នកជឿទុកចិត្ត — ១ ឬ ២ នាក់)។</p>
-                <div class="grid sm:grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <input id="cvRef1Name" type="text" aria-label="Reference 1 Name" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 1 Name / ឈ្មោះទី១" />
                   <input id="cvRef1Job" type="text" aria-label="Reference 1 Occupation" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
                   <input id="cvRef1Phone" type="text" aria-label="Reference 1 Phone" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
                 </div>
-                <div class="grid sm:grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <input id="cvRef2Name" type="text" aria-label="Reference 2 Name" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Ref 2 Name (Optional)" />
                   <input id="cvRef2Job" type="text" aria-label="Reference 2 Occupation" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Occupation / មុខរបរ" />
                   <input id="cvRef2Phone" type="text" aria-label="Reference 2 Phone" class="cv-field text-base sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Phone / លេខទូរស័ព្ទ" />
@@ -508,7 +531,7 @@
               </div>
 
               <!-- 6. Computer Skills & 7. Languages -->
-              <div class="grid sm:grid-cols-2 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
                   <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">6</span>
@@ -529,7 +552,7 @@
               </div>
 
               <!-- 8. Volunteer Work & 9. Hobbies -->
-              <div class="grid sm:grid-cols-2 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
                   <h3 class="text-sm font-extrabold text-brand-800 flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">8</span>
@@ -633,7 +656,7 @@
         </button>
       </div>
 
-      <div class="p-6 overflow-y-auto flex-1 grid sm:grid-cols-12 gap-6 items-start">
+      <div class="p-6 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
         <div id="modalPreviewSlot" class="sm:col-span-6"></div>
         <div class="sm:col-span-6 space-y-4">
           <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
